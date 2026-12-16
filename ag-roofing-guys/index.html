@@ -450,7 +450,7 @@
 <nav class="nav">
   <div class="nav-inner">
     <div class="logo">
-<img class="logo-img" src="https://files.leadconnectorhq.com/file/6b231cb75420d791db789ae3/ag-roofing-guys-logo-1.png" alt="ag roofing guys" />
+<img class="logo-img" src="https://files.leadconnectorhq.com/file/6b231db0f9bff889243da93a/ag-roofing-guys-logo-2.png" alt="ag roofing guys" />
     </div>
     <div class="nav-links">
       <a href="#work">Heating</a>
@@ -515,253 +515,35 @@
     <div class="hero-form-col" id="book">
       <div class="survey" id="survey">
         <div class="survey-head">
-          <h3 id="headlineH3">Book Your Free Detailing Quote</h3>
+          <h3>Get Your Free Quote</h3>
           <div class="survey-meta">
-            <div class="step-label">Step <b id="stepNum">1</b> of <b id="stepTotal">5</b></div>
-            <div class="no-pressure">Free<span class="sep">·</span>No pressure</div>
+            <div style="color:var(--ink-dim);font-size:13px">No pressure. Fast reply.</div>
           </div>
-          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
         </div>
-
-        <div class="survey-body">
-
-          <!-- STEP 1 — Service -->
-          <div class="step active" data-step="1">
-            <div class="q">What do you need help with?</div>
-            <div class="opts">
-              <div class="opt" data-val="Standard detail">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-7h6v7"/></svg>
-                <div class="opt-label">Standard detail</div>
-              </div>
-              <div class="opt" data-val="Paint correction + ceramic coat">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-                <div class="opt-label">Paint correction + ceramic coat</div>
-              </div>
-              <div class="opt" data-val="Interior deep clean">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4V2m10 2V2M3 10h18"/></svg>
-                <div class="opt-label">Interior deep clean</div>
-              </div>
-              <div class="opt" data-val="Headlight restoration">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2L6 10l-3 3 4 4 3-3 8-8z"/><path d="M14 10l-4-4"/></svg>
-                <div class="opt-label">Headlight restoration</div>
-              </div>
-              <div class="opt" data-val="Fleet / commercial">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 4v16M4 8h16M4 12h16M4 16h16"/></svg>
-                <div class="opt-label">Fleet / commercial</div>
-              </div>
-              <div class="opt" data-val="Something else">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-                <div class="opt-label">Something else</div>
-              </div>
+        <div class="survey-body" style="padding:24px 26px 20px">
+          <form onsubmit="event.preventDefault(); this.querySelector('button[type=submit]').textContent='Thanks — we will call shortly.'; this.querySelector('button[type=submit]').disabled=true;">
+            <div style="margin-bottom:14px">
+              <label style="display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600">Full Name</label>
+              <input type="text" required placeholder="First and last" style="width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none" />
             </div>
-          </div>
-
-          <!-- STEP 2 — Dynamic qualifier (branches by Step 1 service) -->
-          <div class="step" data-step="2">
-
-            <!-- STANDARD DETAIL → vehicle type -->
-            <div class="q-variant" data-for="Standard detail">
-              <div class="q">What are we detailing?</div>
-              <div class="q-sub">Changes what tools + products we bring — and the time estimate.</div>
-              <div class="opts two">
-                <div class="opt" data-val="Sedan / coupe"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11h18l-2 7H5z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg><div class="opt-label">Sedan / coupe</div></div>
-                <div class="opt" data-val="SUV / crossover"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h18v8H3z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg><div class="opt-label">SUV / crossover</div></div>
-                <div class="opt" data-val="Truck / pickup"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11h8v6H3zM11 8h7l3 3v6h-10z"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg><div class="opt-label">Truck / pickup</div></div>
-                <div class="opt" data-val="Luxury / exotic"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-5.5 4L18 20l-6-4-6 4 1.5-7L2 9h7z"/></svg><div class="opt-label">Luxury / exotic</div></div>
-              </div>
+            <div style="margin-bottom:14px">
+              <label style="display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600">Phone</label>
+              <input type="tel" required placeholder="(555) 123-4567" style="width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none" />
             </div>
-
-            <!-- PAINT CORRECTION → paint condition -->
-            <div class="q-variant" data-for="Paint correction + ceramic coat">
-              <div class="q">What's the paint look like today?</div>
-              <div class="q-sub">A quick honest answer here helps us quote cut stages + ceramic prep.</div>
-              <div class="opts two">
-                <div class="opt" data-val="Excellent (new car)"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"/></svg><div class="opt-label">Excellent (near-new)</div></div>
-                <div class="opt" data-val="Light swirls / holograms"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><div class="opt-label">Light swirls</div></div>
-                <div class="opt" data-val="Moderate oxidation + scratches"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M8 16l8-8"/></svg><div class="opt-label">Moderate oxidation</div></div>
-                <div class="opt" data-val="Heavy / needs major correction"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l4-8 3 10 3-6 2 4 3-2 3 6"/></svg><div class="opt-label">Heavy / neglected</div></div>
-              </div>
+            <div style="margin-bottom:14px">
+              <label style="display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600">What do you need?</label>
+              <textarea required placeholder="A quick description of the project" style="width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none;min-height:90px;resize:vertical;font-family:inherit"></textarea>
             </div>
-
-            <!-- INTERIOR DEEP CLEAN → how dirty -->
-            <div class="q-variant" data-for="Interior deep clean">
-              <div class="q">How lived-in is the interior?</div>
-              <div class="q-sub">Pet hair, stains, and crumbs all change the scope.</div>
-              <div class="opts two">
-                <div class="opt" data-val="Light / touch-up"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div class="opt-label">Light / touch-up</div></div>
-                <div class="opt" data-val="Moderate / daily use"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 3"/></svg><div class="opt-label">Moderate / daily</div></div>
-                <div class="opt" data-val="Heavy / pet hair + stains"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="1.5"/><circle cx="18" cy="4" r="1.5"/><circle cx="20" cy="14" r="1.5"/><circle cx="6" cy="20" r="1.5"/></svg><div class="opt-label">Heavy / pet hair</div></div>
-                <div class="opt" data-val="Extreme / post-mud/sand/spill"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2s6 8 6 13a6 6 0 01-12 0c0-5 6-13 6-13z"/></svg><div class="opt-label">Extreme / major spill</div></div>
-              </div>
+            <div style="margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--ink-dim);line-height:1.45">
+              <input type="checkbox" required id="tcs" style="margin-top:3px;flex:0 0 auto" />
+              <label for="tcs">I agree to receive calls and texts from ag roofing guys at the number provided — standard rates apply. Reply STOP to opt out.</label>
             </div>
-
-            <!-- HEADLIGHT RESTORATION → severity -->
-            <div class="q-variant" data-for="Headlight restoration">
-              <div class="q">How yellowed are the headlights?</div>
-              <div class="q-sub">We send a UV-stable topcoat on every restoration — lasts 18-24 months.</div>
-              <div class="opts two">
-                <div class="opt" data-val="Light haze"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><div class="opt-label">Light haze</div></div>
-                <div class="opt" data-val="Moderate yellowing"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><path d="M12 2v2M12 20v2"/></svg><div class="opt-label">Moderate yellowing</div></div>
-                <div class="opt" data-val="Severe cloudiness"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M7 7l10 10"/></svg><div class="opt-label">Severe cloudiness</div></div>
-                <div class="opt" data-val="Not sure — send photos"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3"/></svg><div class="opt-label">Not sure</div></div>
-              </div>
-            </div>
-
-            <!-- FLEET / COMMERCIAL → vehicle count -->
-            <div class="q-variant" data-for="Fleet / commercial">
-              <div class="q">How many vehicles in the fleet?</div>
-              <div class="q-sub">Fleet pricing kicks in at 3+ vehicles — on-site at your location.</div>
-              <div class="opts two">
-                <div class="opt" data-val="1–2 vehicles"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="7"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/></svg><div class="opt-label">1–2 vehicles</div></div>
-                <div class="opt" data-val="3–10 vehicles"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="8" height="6"/><rect x="13" y="4" width="8" height="6"/><rect x="3" y="13" width="8" height="6"/></svg><div class="opt-label">3–10 vehicles</div></div>
-                <div class="opt" data-val="11–25 vehicles"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg><div class="opt-label">11–25 vehicles</div></div>
-                <div class="opt" data-val="25+ vehicles"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h18v18H3zM3 8h18M3 13h18M3 18h18"/></svg><div class="opt-label">25+ vehicles</div></div>
-              </div>
-            </div>
-
-            <!-- SOMETHING ELSE → common adjacent detailing asks -->
-            <div class="q-variant" data-for="Something else">
-              <div class="q">What are you thinking?</div>
-              <div class="q-sub">Pick the closest thing — we'll dig in on the call.</div>
-              <div class="opts two">
-                <div class="opt" data-val="Engine bay detail"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="M8 6V3h8v3"/></svg><div class="opt-label">Engine bay detail</div></div>
-                <div class="opt" data-val="Clay bar + wax"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><div class="opt-label">Clay bar + wax</div></div>
-                <div class="opt" data-val="Wheel/tire detail only"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg><div class="opt-label">Wheel + tire only</div></div>
-                <div class="opt" data-val="Not sure yet"><svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/></svg><div class="opt-label">Not sure yet</div></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 3 — County -->
-          <div class="step" data-step="3">
-            <div class="q">Which CA county?</div>
-            <div class="q-sub">So we know who to send and how fast we can be there.</div>
-            <div class="opts two">
-              <div class="opt" data-val="Inland Empire">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <div class="opt-label">Inland Empire</div>
-              </div>
-              <div class="opt" data-val="Suffolk County">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <div class="opt-label">Suffolk County</div>
-              </div>
-              <div class="opt" data-val="Ellis County">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <div class="opt-label">Ellis County</div>
-              </div>
-              <div class="opt" data-val="Outside MA">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>
-                <div class="opt-label">Outside MA</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 4 — Timeline (skipped for Repair / tune-up emergencies) -->
-          <div class="step" data-step="4">
-            <div class="q">When would you like to get started?</div>
-            <div class="q-sub">We book 2-3 weeks out — honest answer here keeps your spot.</div>
-            <div class="opts two">
-              <div class="opt" data-val="ASAP (within 2 weeks)">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
-                <div class="opt-label">ASAP (within 2 weeks)</div>
-              </div>
-              <div class="opt" data-val="Within 1 month">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                <div class="opt-label">Within 1 month</div>
-              </div>
-              <div class="opt" data-val="This season (next 3 months)">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                <div class="opt-label">This season (next 3 months)</div>
-              </div>
-              <div class="opt" data-val="Just exploring">
-                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                <div class="opt-label">Just exploring</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 5 — Contact (name/email/phone + A2P) -->
-          <div class="step" data-step="5">
-            <div class="q">Where should Andrew reach you?</div>
-            <div class="q-sub">He'll confirm your consultation window within <b style="color:#fff">24 hours</b>.</div>
-            <div class="field-row">
-              <input type="text" class="field" id="fullName" placeholder="Full name" autocomplete="name" />
-            </div>
-            <div class="field-row">
-              <input type="email" class="field" id="email" placeholder="Email address" autocomplete="email" />
-            </div>
-            <div class="field-row">
-              <input type="tel" class="field" id="phone" placeholder="Mobile phone" autocomplete="tel" />
-            </div>
-
-            <div class="consent" id="consent" tabindex="0" role="checkbox" aria-checked="false">
-              <div class="consent-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg>
-              </div>
-              <div class="consent-text">
-                <b>I agree to receive text messages &amp; calls from ag roofing guys</b>
-                By checking this box, I consent to receive SMS messages and calls from ag roofing guys at the number provided — including automated appointment reminders and consultation details. Message frequency varies. Message &amp; data rates may apply. Reply <b style="display:inline">STOP</b> to opt out at any time. See our <a href="#" style="color:var(--cyan);text-decoration:underline">Privacy Policy</a> and <a href="#" style="color:var(--cyan);text-decoration:underline">Terms</a>.
-              </div>
-            </div>
-          </div>
-
-          <!-- STEP 6 — Booking Calendar -->
-          <div class="step" data-step="6">
-            <div class="calendar-head">
-              <span class="ok">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
-                Pre-qualified <span id="whoName" style="margin-left:4px"></span>
-              </span>
-              <h4>Pick a time for your detail appointment</h4>
-              <p>15 minutes. Zero sales pressure. Pick what works — we'll bring a swatch book + sample products.</p>
-            </div>
-
-            <div class="cal-step-title">1. <b>Pick a date</b></div>
-            <div class="day-grid" id="dayGrid"></div>
-
-            <div class="cal-step-title">2. <b>Pick a time</b> <span id="dateLabel" style="color:var(--cyan);text-transform:none;letter-spacing:0;font-weight:600;margin-left:6px;font-size:13px"></span></div>
-            <div class="time-grid" id="timeGrid">
-              <div style="grid-column:1/-1;color:var(--ink-mute);font-size:13px;padding:10px 2px">Select a date to see available times.</div>
-            </div>
-
-            <div class="confirm-box" id="confirmBox">
-              <div class="cline"><span>Service</span><b id="confService">—</b></div>
-              <div class="cline"><span>Address</span><b>detail appointment</b></div>
-              <div class="cline"><span>Date</span><b id="confDate">—</b></div>
-              <div class="cline"><span>Time</span><b id="confTime">—</b></div>
-              <button class="btn-confirm" id="confirmBtn">
-                CONFIRM MY DETAIL
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- STEP 7 — Final Success -->
-          <div class="step" data-step="7">
-            <div class="final-success">
-              <div class="success-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
-              </div>
-              <h4>You're on the schedule</h4>
-              <p>We'll see you <b id="finalWhen" style="color:#fff">—</b>. Andrew sent a text and email confirmation. Expect a call from <b style="color:#fff">(909) 751-7104</b> about 20 minutes before the tech arrives.</p>
-              <div class="ical">
-                <a href="#" id="addGcal">+ Google Calendar</a>
-                <a href="#" id="addIcal">+ Apple Calendar</a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="survey-foot" id="surveyFoot">
-          <button class="btn-back" id="backBtn" disabled>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-            Back
-          </button>
-          <button class="btn-next" id="nextBtn" disabled>
-            Next
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </button>
+            <button type="submit" class="btn btn-cta btn-xl" style="width:100%;justify-content:center">
+              Send My Request
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <p style="text-align:center;color:var(--ink-mute);font-size:12px;margin-top:12px">Prefer to call? <a href="tel:+19097517104" style="color:var(--cta);text-decoration:underline;font-weight:600">(909) 751-7104</a></p>
+          </form>
         </div>
       </div>
     </div>
@@ -928,7 +710,7 @@
         <p>At ag roofing guys, we take roofing service seriously. Every job in San Bernardino gets the same clean process — upfront scope, flat-rate pricing, and a crew that respects your home. No surprise upcharges, no mystery days.</p>
 <p>Andrew and the team service Inland Empire with a promise: do the work right the first time, back it in writing, and leave the property cleaner than we found it. Licensed, insured, and fully warrantied — every call, every install.</p>
         <div class="about-img">
-          <img src="https://files.leadconnectorhq.com/file/6b231cb808b5b4cd19de3881/ag-roofing-guys-vehicle-1.png" alt="ag roofing guys service vehicle" loading="lazy" />
+          <img src="https://files.leadconnectorhq.com/file/6b231db16d7ec56cae2e8dfc/ag-roofing-guys-vehicle-2.png" alt="ag roofing guys service vehicle" loading="lazy" />
         </div>
       </div>
 
