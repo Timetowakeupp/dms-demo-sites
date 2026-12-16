@@ -1,95 +1,504 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>ag roofing guys — Demo · Fully BKD</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fully BKD — ag roofing guys · Automation Scenarios</title>
+<link rel="icon" href="https://assets.cdn.filesafe.space/DZeStMl5XuBdKXl8EVGz/media/6a9b1f16ac5d03a1095d258b.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;font-family:'Inter',system-ui,sans-serif;background:#0A0A0A;color:#f3f4f6}
-  .wrap{display:grid;grid-template-columns:420px 1fr;height:100vh;overflow:hidden}
-  .sidebar{background:#0A0A0A;border-right:1px solid rgba(255,255,255,.08);padding:28px 24px;overflow-y:auto}
-  .brand{font-weight:800;font-size:16px;letter-spacing:.3px;color:#2563EB;margin-bottom:6px;text-transform:uppercase}
-  .sidebar h1{font-size:22px;line-height:1.25;margin-bottom:10px}
-  .sidebar .lead{color:#9ca3af;font-size:14px;line-height:1.5;margin-bottom:28px}
-  .sidebar .lead b{color:#f3f4f6;font-weight:600}
-  .scenarios{display:flex;flex-direction:column;gap:14px}
-  .scenario{display:flex;gap:14px;padding:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px}
-  .scenario-num{flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#2563EB;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
-  .scenario h3{font-size:14px;margin-bottom:5px;color:#f3f4f6}
-  .scenario p{font-size:13px;color:#9ca3af;line-height:1.5}
-  .site-pane{position:relative;background:#000}
-  .site-pane iframe{width:100%;height:100%;border:0;display:block}
-  .site-pill{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.1);z-index:5}
-  .footer-cta{margin-top:28px;padding:18px;background:#2563EB;color:#fff;border-radius:14px;font-size:14px;line-height:1.5}
-  .footer-cta b{display:block;font-size:15px;margin-bottom:4px}
-  @media (max-width:980px){
-    .wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-    .sidebar{max-height:40vh}
-  }
+  :root{--bkd-blue:#2563FF;--bkd-blue-light:#5EA8FF;--bkd-blue-50:#EEF3FF;--bkd-blue-100:#DBE6FF;--dark:#0B0D12;--surface:#171A21;--surface-2:#1F2430;--line:#2A3040;--ink-900:#0F172A;--ink-700:#334155;--ink-500:#64748B;--ink-400:#94A3B8;--ink-300:#CBD5E1;--ink-200:#E2E8F0;--ink-100:#F1F5F9;--ink-50:#F7F9FC;--success:#10B981;--warn:#F59E0B;--danger:#EF4444;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#F3F4F8;color:var(--ink-900);-webkit-font-smoothing:antialiased;overflow:hidden;}
+  .app{display:grid;grid-template-columns:340px 1fr;height:100vh;}
+  .sidebar{background:#000;color:#fff;display:flex;flex-direction:column;border-right:1px solid #000;position:relative;overflow:hidden;height:100vh;}
+  .sidebar::before{content:"";position:absolute;bottom:-160px;left:50%;transform:translateX(-50%);width:520px;height:520px;background:radial-gradient(closest-side, rgba(37,99,255,.32), rgba(37,99,255,0) 70%);pointer-events:none;z-index:0;}
+  .sidebar-inner{flex:1;overflow-y:auto;overflow-x:hidden;padding:30px 24px 22px;display:flex;flex-direction:column;gap:22px;position:relative;z-index:1;}
+  .sidebar-inner::-webkit-scrollbar{width:6px;} .sidebar-inner::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px;}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 2px 2px;}
+  .brand img{height:52px;width:auto;object-fit:contain;}
+  .brand-mark{display:flex;align-items:center;gap:12px;}
+  .intro-block{display:flex;flex-direction:column;gap:12px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--bkd-blue-light);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--bkd-blue);}
+  .sidebar-headline{font-family:'Satoshi','Inter',sans-serif;font-weight:900;font-size:22px;line-height:1.1;letter-spacing:-.02em;color:#fff;}
+  .sidebar-headline .accent{color:var(--bkd-blue-light);}
+  .sidebar-sub{font-size:12.5px;color:#A8B0BF;line-height:1.5;}
+  .section-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--bkd-blue-light);font-weight:700;padding:0 2px;}
+  .site-tab{width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border:1px solid rgba(94,168,255,.25);border-radius:12px;color:#fff;cursor:pointer;font-family:inherit;text-align:left;transition:all .18s ease;}
+  .site-tab:hover{border-color:rgba(94,168,255,.55);background:#1D212B;}
+  .site-tab.active{background:linear-gradient(135deg, var(--bkd-blue), #1D4ED8);border-color:#1D4ED8;box-shadow:0 14px 28px -12px rgba(37,99,255,.7);}
+  .site-tab-ico{width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:rgba(94,168,255,.18);color:var(--bkd-blue-light);display:flex;align-items:center;justify-content:center;}
+  .site-tab.active .site-tab-ico{background:rgba(255,255,255,.2);color:#fff;}
+  .site-tab-ico svg{width:17px;height:17px;}
+  .site-tab-body{min-width:0;flex:1;}
+  .site-tab-title{font-family:'Satoshi','Inter',sans-serif;font-weight:700;font-size:14px;line-height:1.2;letter-spacing:-.005em;}
+  .site-tab-sub{font-size:11.5px;color:#9BA5B4;line-height:1.4;margin-top:2px;}
+  .site-tab.active .site-tab-sub{color:rgba(255,255,255,.88);}
+  .scenarios{display:flex;flex-direction:column;gap:10px;flex:1;}
+  .scn{text-align:left;background:var(--surface);border:1px solid rgba(255,255,255,.08);color:#fff;padding:13px 14px;border-radius:12px;cursor:pointer;transition:all .18s ease;display:flex;align-items:flex-start;gap:12px;font-family:inherit;}
+  .scn:hover{border-color:rgba(37,99,255,.45);background:#1D212B;}
+  .scn.active{background:linear-gradient(135deg, var(--bkd-blue), #1D4ED8);border-color:#1D4ED8;box-shadow:0 14px 28px -12px rgba(37,99,255,.7);}
+  .scn.active .scn-sub{color:rgba(255,255,255,.88);}
+  .scn-num{width:30px;height:30px;flex:0 0 30px;border-radius:8px;background:rgba(94,168,255,.18);color:var(--bkd-blue-light);font-family:'Satoshi','Inter',sans-serif;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;}
+  .scn.active .scn-num{background:#fff;color:var(--bkd-blue);}
+  .scn-body{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .scn-title{font-family:'Satoshi','Inter',sans-serif;font-weight:700;font-size:14px;line-height:1.25;letter-spacing:-.005em;}
+  .scn-sub{font-size:11.5px;color:#9BA5B4;line-height:1.4;}
+  .controls{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);}
+  .ctrl-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;background:linear-gradient(135deg, var(--bkd-blue), #1D4ED8);color:#fff;border:none;border-radius:12px;font-weight:700;font-size:13px;letter-spacing:.02em;cursor:pointer;font-family:inherit;transition:all .15s ease;box-shadow:0 10px 24px -10px rgba(37,99,255,.6);}
+  .ctrl-btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px -10px rgba(37,99,255,.75);}
+  .ctrl-btn.secondary{background:transparent;border:1px solid rgba(255,255,255,.14);color:#fff;flex:0 0 auto;padding:13px;box-shadow:none;}
+  .ctrl-btn.secondary:hover{background:rgba(255,255,255,.06);transform:none;}
+  .ctrl-btn svg{width:14px;height:14px;}
+  .ctrl-btn.secondary svg{width:16px;height:16px;}
+  .speed{display:flex;align-items:center;gap:8px;font-size:11px;color:#9BA5B4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+  .speed select{flex:1;background:var(--surface);color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:9px 10px;font-size:12px;font-family:inherit;cursor:pointer;letter-spacing:0;text-transform:none;font-weight:500;}
+  .footer-note{font-size:10.5px;color:#6B7280;line-height:1.5;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);}
+  .main{display:flex;flex-direction:column;background:#F3F4F8;overflow:hidden;}
+  .main-topbar{background:#fff;border-bottom:1px solid var(--ink-200);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0;}
+  .topbar-left{display:flex;align-items:center;gap:14px;}
+  .topbar-title{font-family:'Satoshi','Inter',sans-serif;font-weight:900;font-size:16px;color:var(--ink-900);letter-spacing:-.015em;line-height:1.2;}
+  .topbar-sub{font-size:12.5px;color:var(--ink-500);margin-top:2px;}
+  .topbar-badge{display:inline-flex;align-items:center;gap:6px;background:var(--bkd-blue-50);color:var(--bkd-blue);font-size:10.5px;padding:5px 11px;border-radius:999px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;}
+  .topbar-badge.live{background:#ECFDF5;color:#065F46;}
+  .topbar-badge.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55);}70%{box-shadow:0 0 0 8px rgba(16,185,129,0);}100%{box-shadow:0 0 0 0 rgba(16,185,129,0);}}
+  .stage{flex:1;overflow:hidden;display:flex;align-items:stretch;justify-content:center;padding:24px;}
+  .stage.hidden{display:none;}
+  .site-view{flex:1;display:none;flex-direction:column;background:#fff;overflow:hidden;}
+  .site-view.active{display:flex;}
+  body.site-mode .main-topbar{display:none;} body.site-mode .progress-bar{display:none;}
+  .browser-chrome{background:#F7F8FA;border-bottom:1px solid var(--ink-200);padding:9px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  .chrome-dots{display:flex;gap:6px;}
+  .chrome-dot{width:12px;height:12px;border-radius:50%;}
+  .chrome-dot.r{background:#FF605C;}.chrome-dot.y{background:#FFBD44;}.chrome-dot.g{background:#00CA4E;}
+  .chrome-url{flex:1;max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--ink-200);border-radius:8px;padding:6px 14px;font-size:12px;color:var(--ink-500);display:flex;align-items:center;gap:8px;font-family:ui-monospace,monospace;}
+  .chrome-url svg{width:12px;height:12px;color:var(--success);}
+  .site-iframe{flex:1;width:100%;background:#fff;overflow:hidden;}
+  .site-iframe iframe{width:100%;height:100%;border:none;display:block;}
+  .phone-frame{width:100%;max-width:560px;background:#fff;border-radius:16px;border:1px solid var(--ink-200);box-shadow:0 20px 50px -20px rgba(15,23,42,.18);display:flex;flex-direction:column;overflow:hidden;}
+  .conv-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ink-200);gap:10px;flex-shrink:0;}
+  .contact{display:flex;align-items:center;gap:12px;min-width:0;}
+  .avatar{width:40px;height:40px;border-radius:50%;background:#DBE4FF;color:#3B5BDB;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex-shrink:0;}
+  .contact-name{font-weight:600;font-size:16px;color:var(--ink-900);line-height:1.2;}
+  .contact-sub{font-size:11.5px;color:var(--ink-500);margin-top:2px;}
+  .conv-actions{display:flex;align-items:center;gap:14px;color:var(--ink-500);}
+  .conv-actions svg{width:18px;height:18px;cursor:pointer;}
+  .thread{flex:1;overflow-y:auto;padding:18px 18px 10px;background:#fff;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;}
+  .thread::-webkit-scrollbar{width:6px;} .thread::-webkit-scrollbar-thumb{background:var(--ink-200);border-radius:3px;}
+  .item{opacity:0;transform:translateY(8px);transition:opacity .35s ease, transform .35s ease;}
+  .item.show{opacity:1;transform:none;}
+  .date-pill{align-self:center;display:inline-flex;align-items:center;gap:6px;background:var(--ink-100);color:var(--ink-700);font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;}
+  .date-pill svg{width:12px;height:12px;}
+  .opp{align-self:center;display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ink-200);border-radius:999px;padding:8px 16px;font-size:12.5px;color:var(--ink-700);max-width:95%;}
+  .opp svg{width:14px;height:14px;color:var(--bkd-blue);flex-shrink:0;}
+  .opp strong{color:var(--ink-900);font-weight:600;}
+  .opp a{color:var(--bkd-blue);text-decoration:none;font-weight:500;margin-left:4px;}
+  .opp .dt{color:var(--ink-500);margin-left:8px;font-size:11.5px;}
+  .event{align-self:stretch;display:flex;align-items:center;gap:10px;background:#F7F9FC;border:1px solid var(--ink-200);border-left:3px solid var(--bkd-blue-light);color:var(--ink-700);font-size:12px;font-weight:500;padding:9px 13px;border-radius:10px;line-height:1.4;}
+  .event.success{background:linear-gradient(135deg, rgba(34,197,94,.08), rgba(34,197,94,.03));border-color:rgba(34,197,94,.25);border-left-color:#22C55E;color:#065F46;}
+  .event.info{background:linear-gradient(135deg, rgba(37,99,255,.06), rgba(37,99,255,.02));border-color:rgba(37,99,255,.18);border-left-color:var(--bkd-blue);color:#1E3F99;}
+  .event-ico{flex:0 0 26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:rgba(94,168,255,.14);color:var(--bkd-blue);}
+  .event.success .event-ico{background:#22C55E;color:#06130B;}
+  .event.info .event-ico{background:rgba(37,99,255,.14);color:var(--bkd-blue);}
+  .event-ico svg{width:13px;height:13px;}
+  .event-body{flex:1;min-width:0;}
+  .event-type{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--bkd-blue);margin-bottom:1px;}
+  .event.success .event-type{color:#16A34A;}
+  .bubble-row{display:flex;flex-direction:column;max-width:85%;}
+  .bubble-row.in{align-self:flex-start;}
+  .bubble-row.out{align-self:flex-end;align-items:flex-end;}
+  .bubble{padding:11px 15px;border-radius:18px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 2px 10px -4px rgba(15,23,42,.08);}
+  .bubble.in{background:#F1F3F7;color:var(--ink-900);border-bottom-left-radius:6px;}
+  .bubble.out{background:linear-gradient(135deg, var(--bkd-blue), #1D4ED8);color:#fff;border-bottom-right-radius:6px;box-shadow:0 10px 22px -10px rgba(37,99,255,.45);}
+  .bubble.in a{color:var(--bkd-blue);text-decoration:underline;word-break:break-all;}
+  .bubble.out a{color:#DCE7FF;text-decoration:underline;word-break:break-all;font-weight:500;}
+  .b-meta{font-size:10.5px;color:var(--ink-500);margin-top:5px;display:flex;align-items:center;gap:6px;font-weight:500;}
+  .b-meta .ch{display:inline-flex;align-items:center;gap:4px;color:var(--bkd-blue);font-weight:600;}
+  .b-meta svg{width:11px;height:11px;}
+  .typing{align-self:flex-start;background:#F1F3F7;padding:12px 16px;border-radius:18px;border-bottom-left-radius:6px;display:inline-flex;align-items:center;gap:5px;}
+  .typing.out{align-self:flex-end;background:linear-gradient(135deg, var(--bkd-blue), #1D4ED8);border-bottom-left-radius:18px;border-bottom-right-radius:6px;box-shadow:0 10px 22px -10px rgba(37,99,255,.45);}
+  .typing span{width:7px;height:7px;border-radius:50%;background:var(--ink-400);animation:bounce 1.4s infinite;}
+  .typing.out span{background:rgba(255,255,255,.7);}
+  .typing span:nth-child(2){animation-delay:.2s;} .typing span:nth-child(3){animation-delay:.4s;}
+  @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4;}30%{transform:translateY(-5px);opacity:1;}}
+  .composer{border-top:1px solid var(--ink-200);padding:12px 14px 14px;display:flex;align-items:center;gap:10px;background:#fff;flex-shrink:0;}
+  .composer-chan{width:38px;height:38px;border-radius:8px;border:1px solid var(--ink-200);display:flex;align-items:center;justify-content:center;color:var(--bkd-blue);flex-shrink:0;}
+  .composer-chan svg{width:16px;height:16px;}
+  .composer-input{flex:1;border:1px solid var(--ink-200);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--ink-400);background:#fff;font-family:inherit;}
+  .composer-send{width:40px;height:40px;border-radius:8px;background:var(--bkd-blue);display:flex;align-items:center;justify-content:center;color:#fff;opacity:.55;flex-shrink:0;}
+  .composer-send svg{width:15px;height:15px;}
+  .intro{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:60px 30px;color:var(--ink-500);height:100%;}
+  .intro h2{font-size:18px;font-weight:600;color:var(--ink-900);margin:0;}
+  .intro p{font-size:13.5px;line-height:1.55;max-width:320px;margin:0;}
+  .intro .dot{width:52px;height:52px;border-radius:50%;background:var(--bkd-blue-50);display:flex;align-items:center;justify-content:center;color:var(--bkd-blue);margin-bottom:4px;}
+  .intro .dot svg{width:26px;height:26px;}
+  .progress-bar{height:3px;background:var(--ink-200);position:relative;overflow:hidden;}
+  .progress-bar .fill{position:absolute;left:0;top:0;height:100%;background:var(--bkd-blue);width:0;transition:width .3s ease;}
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<div class="app">
   <aside class="sidebar">
-    <div class="brand">Fully BKD · live demo</div>
-    <h1>This is what your Roofing business looks like<br>with Fully BKD running behind it.</h1>
-    <p class="lead">You're looking at <b>ag roofing guys</b> — same site, powered by the Fully BKD operating system. Scroll the scenarios below → each one is a real automation already wired into this build.</p>
-    <div class="scenarios">
-      <div class="scenario">
-        <div class="scenario-num">1</div>
-        <div class="scenario-copy">
-          <h3>After-hours lead comes in</h3>
-          <p>Site captures the lead at 11:42pm. AI employee greets instantly, qualifies the job, and books an estimate for the morning.</p>
-        </div>
-      </div>
-      <div class="scenario">
-        <div class="scenario-num">2</div>
-        <div class="scenario-copy">
-          <h3>Missed call recovery</h3>
-          <p>Phone was busy. Lead gets an instant text within 60 seconds. Books themselves right from the SMS thread.</p>
-        </div>
-      </div>
-      <div class="scenario">
-        <div class="scenario-num">3</div>
-        <div class="scenario-copy">
-          <h3>Google review on autopilot</h3>
-          <p>Job marked complete in your CRM. Customer gets a review request text with your direct Google link. Reply handled by AI.</p>
-        </div>
-      </div>
-      <div class="scenario">
-        <div class="scenario-num">4</div>
-        <div class="scenario-copy">
-          <h3>Estimate → signed proposal</h3>
-          <p>Estimate sent as a clean web page. Customer signs and pays deposit — all from their phone. Funds hit your account same day.</p>
-        </div>
-      </div>
-      <div class="scenario">
-        <div class="scenario-num">5</div>
-        <div class="scenario-copy">
-          <h3>Reactivation campaign</h3>
-          <p>Customers from 18+ months ago get a quiet seasonal check-in. 2-3 book every send. Pure margin on top of what you&#x27;re doing today.</p>
-        </div>
-      </div>
+    <div class="sidebar-inner">
+    <div class="brand"><div class="brand-mark"><img src="https://assets.cdn.filesafe.space/DZeStMl5XuBdKXl8EVGz/media/6a9b1f16ac5d03a1095d258b.png" alt="Fully BKD" /></div></div>
+    <div class="intro-block">
+      <span class="eyebrow">Live Playback Demo</span>
+      <h1 class="sidebar-headline">Five automations that run <span class="accent">around the lead.</span></h1>
+      <p class="sidebar-sub">Pick a scenario, hit play, and watch it unfold in a live client inbox. Pause anytime to walk through what's firing and why.</p>
     </div>
-    <div class="footer-cta">
-      <b>Your call is where we show you the real one.</b>
-      Once you're a client, this site goes live on your domain — scenarios are turned on inside your CRM.
+    <button class="site-tab" id="siteTab">
+      <div class="site-tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="site-tab-body"><div class="site-tab-title">Make your site work for you</div><div class="site-tab-sub">Preview your live lead-gen site</div></div>
+    </button>
+    <div class="section-label">Scenarios</div>
+    <div class="scenarios" id="scenarios"></div>
+    <div class="controls">
+      <button class="ctrl-btn" id="playBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="playLabel">Play</span></button>
+      <button class="ctrl-btn secondary" id="resetBtn" title="Reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg></button>
+    </div>
+    <div class="speed">Speed <select id="speed"><option value="0.75">0.75&times;</option><option value="1" selected>1&times; (demo)</option><option value="1.5">1.5&times;</option><option value="2">2&times;</option><option value="3">3&times;</option></select></div>
+    <div class="footer-note">Demo only. Messages, names, and timings are simulated to show how each automation plays out in a live client inbox.</div>
     </div>
   </aside>
-  <main class="site-pane">
-    <div class="site-pill">LIVE SITE PREVIEW</div>
-    <iframe srcdoc="&lt;!DOCTYPE html&gt;
-&lt;html lang=&quot;en&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;UTF-8&quot; /&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
-&lt;title&gt;ag roofing guys — Free Roofing Quote in San Bernardino, CA&lt;/title&gt;
-&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
-&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
-&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
-&lt;style&gt;
+
+  <main class="main">
+    <div class="main-topbar">
+      <div class="topbar-left">
+        <span class="topbar-badge" id="scnBadge">Select a scenario</span>
+        <div><div class="topbar-title" id="scnTitle">Fully BKD &mdash; ag roofing guys Playback</div><div class="topbar-sub" id="scnSub">Pick a scenario on the left and press Play.</div></div>
+      </div>
+      <div class="topbar-right"><span class="topbar-badge live" id="liveBadge" style="display:none;">Playing</span></div>
+    </div>
+    <div class="progress-bar"><div class="fill" id="progress"></div></div>
+
+    <div class="site-view" id="siteView">
+      <div class="browser-chrome">
+        <div class="chrome-dots"><span class="chrome-dot r"></span><span class="chrome-dot y"></span><span class="chrome-dot g"></span></div>
+        <div class="chrome-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>ag-roofing-guys.com</div>
+      </div>
+      <div class="site-iframe"><iframe id="siteFrame" title="ag roofing guys site preview"></iframe></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="phone-frame">
+        <div class="conv-header">
+          <div class="contact"><div class="avatar" id="cAv">JL</div><div><div class="contact-name" id="cName">Jake Lawson</div><div class="contact-sub" id="cSub">+1 (469) 555-0164 &middot; Lancaster, TX</div></div></div>
+          <div class="conv-actions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></div>
+        </div>
+        <div class="thread" id="thread">
+          <div class="intro" id="intro">
+            <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <h2>Watch five automations run live</h2>
+            <p>Pick a scenario on the left, then press <strong>Play</strong>. Hit pause anytime to talk through what's happening.</p>
+          </div>
+        </div>
+        <div class="composer">
+          <div class="composer-chan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <input class="composer-input" placeholder="Type a message" />
+          <div class="composer-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const SCENARIOS = [
+  {
+    key:'speed-to-lead', num:1, title:'Speed-to-Lead', sub:'Full detail inquiry → booked in 60s',
+    badge:'RingReady + PipelineOS', topbar:'Inbound detailing lead → Andrew pinged → AI nurture → booked',
+    contact:{ name:'Jake Lawson', sub:'+1 (469) 555-0164 · Lancaster, TX', initials:'JL' },
+    steps:[
+      { type:'date', text:'Today · 2:14 PM', delay:200 },
+      { type:'opp', title:'Opportunity Jake Lawson created', link:'Details', dt:'Website Form · Full Detail · Black Tahoe', delay:600 },
+      { type:'event', kind:'info', label:'Internal Notification', text:'Team alert sent to Andrew via SMS + in-app', delay:900 },
+      { type:'typing', who:'out', dur:1200, delay:800 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Hey Jake, Andrew here. Saw your note on the Tahoe detail — black paint always comes out gorgeous after a clay + polish. I've got Thu 10 AM or Fri 2 PM open at your driveway.",
+        time:'2:14 PM', channel:'SMS', delay:400 },
+      { type:'typing', who:'in', dur:1500, delay:1800 },
+      { type:'sms', dir:'in', text:"Thursday 10 works. Also — the clear-coat has some light swirls from a dealership wash. Can you fix that too?", time:'2:15 PM', channel:'SMS', delay:400 },
+      { type:'typing', who:'out', dur:900, delay:900 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"100% — I'll bring my Rupes Bigfoot for a one-step enhancement + add that to the quote on-site (usually $150-$200 extra on a Tahoe). Confirming Thu 12/18 at 10 AM.\nhttps://fullybkd.io/b/walkerboy/jake-l\nReply STOP to opt out.",
+        time:'2:15 PM', channel:'SMS', delay:400 },
+      { type:'event', kind:'success', label:'CalGuard', text:'Detail booked for Andrew · Thu Dec 18, 10:00 AM · 3-hour block', delay:1000 }
+    ]
+  },
+  {
+    key:'detail-reminders', num:2, title:'Detail Day Reminders', sub:'24h → 1h → arrival · never a missed slot',
+    badge:'CalGuard', topbar:'Scheduled detail → full reminder sequence',
+    contact:{ name:'Sarah Thompson', sub:'+1 (469) 555-0142 · Cedar Hill, TX', initials:'ST' },
+    steps:[
+      { type:'date', text:'Mon · 11:46 AM', delay:200 },
+      { type:'event', kind:'info', label:'CalGuard Trigger', text:'Detail scheduled · Tue Dec 16, 9:00 AM · Cedar Hill, TX', delay:700 },
+      { type:'typing', who:'out', dur:900, delay:500 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"✅ Detail confirmed with ag roofing guys.\n\n📅 Tue, Dec 16 · 9:00 AM\n📍 1842 Pleasant Run Rd, Cedar Hill, TX 75104\n👤 Detailer: Andrew\n🚗 Service: Standard Full Detail (SUV)",
+        time:'Mon 11:46 AM', channel:'SMS', delay:400 },
+      { type:'date', text:'Mon · 9:00 AM — 24 hr reminder', delay:1400 },
+      { type:'typing', who:'out', dur:900, delay:500 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Hey Sarah — reminder, Andrew's coming tomorrow (Tue Dec 16) at 9:00 AM for the Pilot detail.\n\nReply 1 to confirm\nReply 2 to reschedule",
+        time:'Mon 9:00 AM', channel:'SMS', delay:400 },
+      { type:'typing', who:'in', dur:1100, delay:1600 },
+      { type:'sms', dir:'in', text:'1 — all set! Vehicle will be in the driveway. Water spigot is on the right side of the house.', time:'Mon 9:14 AM', channel:'SMS', delay:400 },
+      { type:'event', kind:'info', label:'PipelineOS', text:'Note saved: water spigot right side of house (Andrew runs his own tank so not needed, but good to know)', delay:900 },
+      { type:'date', text:'Tue · 8:00 AM — 1 hr reminder', delay:1400 },
+      { type:'typing', who:'out', dur:900, delay:500 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Heads up Sarah — Andrew is 1 hr out. Van has own water + power so no need to leave anything running for me. See you at 9!",
+        time:'Tue 8:00 AM', channel:'SMS', delay:400 },
+      { type:'date', text:'Tue · 8:55 AM — arrival', delay:1400 },
+      { type:'typing', who:'out', dur:900, delay:500 },
+      { type:'sms', dir:'out', from:'ag roofing guys', text:"Pulling in now 🚐 — see you in a sec!", time:'Tue 8:55 AM', channel:'SMS', delay:400 },
+      { type:'date', text:'Tue · 11:52 AM — detail complete', delay:1400 },
+      { type:'typing', who:'out', dur:900, delay:500 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"All done ✨ Before + after photos in your portal. Keys back on your key hook, interior smells amazing. Let me know if you want to book the next one.",
+        time:'Tue 11:52 AM', channel:'SMS', delay:400 },
+      { type:'event', kind:'success', label:'Detail Complete', text:'Service delivered · no-show rate: 0% this quarter (vs 24% pre-FullyBKD)', delay:1000 }
+    ]
+  },
+  {
+    key:'quote-followup', num:3, title:'Ceramic Quote Follow-Up', sub:'3-day sequence until yes / no / not now',
+    badge:'PitchDeck + CashClose', topbar:'Paint correction + ceramic quote sent → silence → recovered with structured follow-up',
+    contact:{ name:'Rachel Chen', sub:'+1 (469) 555-0291 · Duncanville, TX', initials:'RC' },
+    steps:[
+      { type:'date', text:'Mon · 4:08 PM', delay:200 },
+      { type:'opp', title:'Opportunity Rachel Chen — Paint Correction + 3-Yr Ceramic (BMW M5)', link:'Details', dt:'$1,650 · Quote Sent', delay:600 },
+      { type:'event', kind:'info', label:'PitchDeck', text:'Quote "Chen — Paint Correction + Gyeon MOHS Evo 3-Yr" viewed 2× (open rate tracked)', delay:900 },
+      { type:'typing', who:'out', dur:900, delay:800 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Hi Rachel — Andrew here. Following up on the M5 paint correction + ceramic quote. Happy to walk through the cut stages or the Gyeon MOHS vs. CarPro CQuartz options if you want to chat.",
+        time:'Mon 4:08 PM', channel:'SMS', delay:400 },
+      { type:'date', text:'Wed · 9:12 AM', delay:1600 },
+      { type:'event', kind:'info', label:'PipelineOS', text:'No reply in 48h · Follow-up #2 triggered', delay:800 },
+      { type:'typing', who:'out', dur:1000, delay:600 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Hey Rachel — my January calendar is filling (ceramic jobs need 6-8 hrs of daylight so I limit how many I take per week). If you want to lock a weekday slot, I'd love to hold it before Friday.",
+        time:'Wed 9:12 AM', channel:'SMS', delay:400 },
+      { type:'typing', who:'in', dur:1800, delay:1500 },
+      { type:'sms', dir:'in',
+        text:"Jim — sorry, slammed. Quote looks fair. Is there a way to bump from the 3-yr to the 5-yr coating?",
+        time:'Wed 9:40 AM', channel:'SMS', delay:400 },
+      { type:'typing', who:'out', dur:1100, delay:900 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Yes — upgrading to the Gyeon Durabead 5-yr adds $400 to the total ($2,050 all-in). Same prep stages, just a harder topcoat with better hydrophobic beading. Updated quote + deposit link:\nhttps://fullybkd.io/pd/chen-ceramic-5yr",
+        time:'Wed 9:42 AM', channel:'SMS', delay:400 },
+      { type:'event', kind:'success', label:'PitchDeck', text:'Quote approved · e-signed on mobile', delay:1600 },
+      { type:'event', kind:'success', label:'CashClose', text:'Deposit paid · $512.50 (25%) via card', delay:1100 },
+      { type:'event', kind:'success', label:'CalGuard', text:'Ceramic job scheduled · Tue Jan 7, 8:00 AM · 2-day block', delay:900 }
+    ]
+  },
+  {
+    key:'review-request', num:4, title:'Review Request', sub:'Happy customer → Google. Unhappy → private.',
+    badge:'FiveStar', topbar:'Detail Complete webhook → FiveStar review routing',
+    contact:{ name:'Linda Washington', sub:'+1 (469) 555-0433 · Red Oak, TX', initials:'LW' },
+    steps:[
+      { type:'date', text:'Today · 3:12 PM', delay:200 },
+      { type:'event', kind:'info', label:'Portal', text:'DETAIL_COMPLETE webhook received · "Washington — Standard Detail (Mustang GT)"', delay:700 },
+      { type:'event', kind:'info', label:'FiveStar', text:'24-hour post-detail delay fired · ready to request review', delay:900 },
+      { type:'typing', who:'out', dur:1000, delay:600 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Hi Linda — ag roofing guys checking in. How did Andrew do on the Mustang detail yesterday? Reply 1–5 (5 = amazing).",
+        time:'3:12 PM', channel:'SMS', delay:400 },
+      { type:'typing', who:'in', dur:800, delay:1600 },
+      { type:'sms', dir:'in', text:"5! Paint looks wet 🔥 Hubby couldn't believe how deep the black got.", time:'3:14 PM', channel:'SMS', delay:400 },
+      { type:'event', kind:'success', label:'Score ≥ 4', text:'Routing to public Google review', delay:900 },
+      { type:'typing', who:'out', dur:900, delay:700 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Love hearing that — thank you! If you've got 30 seconds, a quick Google review helps the shop out a ton:\nhttps://fullybkd.io/r/walkerboy",
+        time:'3:15 PM', channel:'SMS', delay:400 },
+      { type:'event', kind:'success', label:'FiveStar', text:'Google review posted · ⭐⭐⭐⭐⭐ "Paint looks wet..."', delay:2200 },
+      { type:'event', kind:'info', label:'Rollup', text:'Review count: 72 → 73 · avg 4.9 · auto-replied "Thanks Linda!"', delay:900 }
+    ]
+  },
+  {
+    key:'reactivation', num:5, title:'Database Reactivation', sub:'Seasonal: salt-prep + spring polish campaign',
+    badge:'ReRun', topbar:'Past-customer list → winter salt-prep → spring polish campaign',
+    contact:{ name:'Tom Albright', sub:'+1 (469) 555-0677 · Mesquite, TX', initials:'TA' },
+    steps:[
+      { type:'date', text:'Tue · 8:00 AM', delay:200 },
+      { type:'event', kind:'info', label:'ReRun', text:'"Winter Salt-Prep + Spring Polish" campaign launched · 186 past customers', delay:800 },
+      { type:'event', kind:'info', label:'Segment', text:'Past detail customers · last visit > 4 months ago · owns truck or SUV', delay:800 },
+      { type:'typing', who:'out', dur:900, delay:800 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Hey Tom — Andrew here. The F-150 due for a refresh? Running a winter salt-prep special for past clients — sealant coat + wheel cleanup + interior vacuum for $225 (saves $75 off the full detail). Want me to swing by?",
+        time:'Tue 8:00 AM', channel:'SMS', delay:400 },
+      { type:'typing', who:'in', dur:1400, delay:1600 },
+      { type:'sms', dir:'in', text:"Yeah it's overdue. Been meaning to text you. Also wife's Lexus could use an interior deep clean — kids destroyed it.", time:'Tue 8:22 AM', channel:'SMS', delay:400 },
+      { type:'typing', who:'out', dur:900, delay:800 },
+      { type:'sms', dir:'out', from:'ag roofing guys',
+        text:"Easy — I'll quote both. Interior deep clean on a Lexus RX usually runs $280. Pick a slot and I'll knock out both vehicles same morning:\nhttps://fullybkd.io/b/walkerboy/salt-prep",
+        time:'Tue 8:23 AM', channel:'SMS', delay:400 },
+      { type:'typing', who:'in', dur:800, delay:1400 },
+      { type:'sms', dir:'in', text:"Booked Thu 8am. Both vehicles will be in the driveway.", time:'Tue 8:28 AM', channel:'SMS', delay:400 },
+      { type:'event', kind:'success', label:'CalGuard', text:'Double-vehicle visit booked (F-150 + RX)', delay:900 },
+      { type:'event', kind:'success', label:'Rollup', text:'186 sent · 27 booked · 14.5% conversion · $8.4k immediate rev + $14k spring pipeline', delay:900 }
+    ]
+  }
+];
+
+const state = { current:null, isPlaying:false, stepIndex:0, timer:null, speedMult:1 };
+
+const $ = (id)=>document.getElementById(id);
+const scnList = $('scenarios'); const thread = $('thread');
+const playBtn = $('playBtn'); const playLabel = $('playLabel'); const resetBtn = $('resetBtn');
+const speedSel = $('speed'); const scnBadge = $('scnBadge'); const scnTitle = $('scnTitle');
+const scnSub = $('scnSub'); const liveBadge = $('liveBadge'); const progress = $('progress');
+const cAv = $('cAv'); const cName = $('cName'); const cSub = $('cSub'); const intro = $('intro');
+
+SCENARIOS.forEach((s)=>{
+  const btn = document.createElement('button');
+  btn.className = 'scn'; btn.dataset.key = s.key;
+  btn.innerHTML = '<div class="scn-num">'+s.num+'</div><div class="scn-body"><div class="scn-title">'+s.title+'</div><div class="scn-sub">'+s.sub+'</div></div>';
+  btn.addEventListener('click', ()=>selectScenario(s.key, true));
+  scnList.appendChild(btn);
+});
+
+function showConversation(){
+  document.getElementById('siteView').classList.remove('active');
+  document.getElementById('stage').classList.remove('hidden');
+  document.getElementById('siteTab').classList.remove('active');
+  document.body.classList.remove('site-mode');
+}
+function showSite(){
+  document.getElementById('siteView').classList.add('active');
+  document.getElementById('stage').classList.add('hidden');
+  document.getElementById('siteTab').classList.add('active');
+  document.body.classList.add('site-mode');
+  [...scnList.children].forEach(b=>b.classList.remove('active'));
+  stopTimer(); state.isPlaying = false; setPlayLabel('Play');
+  liveBadge.style.display = 'none';
+  scnBadge.textContent = 'Your Website';
+  scnTitle.textContent = 'ag roofing guys — Live Lead-Gen Site';
+  scnSub.textContent = 'Every scenario feeds off this site. Scroll + interact with the mockup.';
+}
+document.getElementById('siteTab').addEventListener('click', showSite);
+window.addEventListener('DOMContentLoaded', showSite);
+
+function selectScenario(key, autoPlay){
+  const scn = SCENARIOS.find(s=>s.key===key); if(!scn) return;
+  showConversation();
+  [...scnList.children].forEach(b=>b.classList.toggle('active', b.dataset.key===key));
+  state.current = key; state.stepIndex = 0; stopTimer();
+  scnBadge.textContent = scn.badge; scnTitle.textContent = scn.title; scnSub.textContent = scn.topbar;
+  cName.textContent = scn.contact.name; cSub.textContent = scn.contact.sub; cAv.textContent = scn.contact.initials;
+  thread.innerHTML = ''; progress.style.width = '0%';
+  setPlayLabel(autoPlay ? 'Pause' : 'Play');
+  state.isPlaying = !!autoPlay;
+  liveBadge.style.display = autoPlay ? 'inline-flex' : 'none';
+  if(autoPlay) scheduleNext(300);
+}
+
+function setPlayLabel(label){
+  playLabel.textContent = label;
+  const svg = playBtn.querySelector('svg');
+  if(label === 'Pause'){ svg.innerHTML = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'; }
+  else if(label === 'Replay'){ svg.innerHTML = '<polyline points="1 4 1 10 7 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  else { svg.innerHTML = '<path d="M8 5v14l11-7z"/>'; }
+}
+function stopTimer(){ if(state.timer){ clearTimeout(state.timer); state.timer=null; } }
+function scheduleNext(ms){ stopTimer(); state.timer = setTimeout(renderNext, Math.max(60, ms / state.speedMult)); }
+
+function renderNext(){
+  if(!state.current) return;
+  const scn = SCENARIOS.find(s=>s.key===state.current);
+  if(state.stepIndex >= scn.steps.length){
+    state.isPlaying = false; setPlayLabel('Replay');
+    liveBadge.style.display = 'none'; progress.style.width = '100%'; return;
+  }
+  const step = scn.steps[state.stepIndex];
+  renderStep(step).then(()=>{
+    state.stepIndex++;
+    progress.style.width = ((state.stepIndex / scn.steps.length) * 100) + '%';
+    if(state.isPlaying){
+      const nextDelay = (scn.steps[state.stepIndex]?.delay) ?? 400;
+      scheduleNext(nextDelay);
+    }
+  });
+}
+function scrollToEnd(){ requestAnimationFrame(()=>{ thread.scrollTop = thread.scrollHeight; }); }
+
+async function renderStep(step){
+  if(intro && intro.parentNode===thread){ thread.removeChild(intro); }
+  let el;
+  switch(step.type){
+    case 'date':
+      el = document.createElement('div'); el.className = 'item date-pill';
+      el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> '+step.text;
+      break;
+    case 'opp':
+      el = document.createElement('div'); el.className = 'item opp';
+      el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span><strong>'+step.title+'</strong> <a href="#" onclick="event.preventDefault()">'+step.link+'</a></span><span class="dt">'+step.dt+'</span>';
+      break;
+    case 'event':
+      el = document.createElement('div'); el.className = 'item event '+(step.kind||'');
+      const icon = step.kind==='success' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+      const typeLbl = step.kind==='success' ? 'Completed' : 'Automation';
+      el.innerHTML = '<div class="event-ico">'+icon+'</div><div class="event-body"><div class="event-type">'+(step.label || typeLbl)+'</div><div>'+step.text+'</div></div>';
+      break;
+    case 'typing':
+      el = document.createElement('div'); el.className = 'item typing '+(step.who==='out'?'out':'');
+      el.innerHTML = '<span></span><span></span><span></span>';
+      thread.appendChild(el); requestAnimationFrame(()=>el.classList.add('show'));
+      scrollToEnd(); await wait(step.dur || 1000); thread.removeChild(el); return;
+    case 'sms':
+      el = document.createElement('div'); el.className = 'item bubble-row '+(step.dir==='out'?'out':'in');
+      const body = escapeHtml(step.text || '').replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,'<br>');
+      const metaChan = step.channel==='Email' ? '<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email</span>' : '<span class="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</span>';
+      el.innerHTML = '<div class="bubble '+(step.dir==='out'?'out':'in')+'">'+body+'</div><div class="b-meta">'+(step.dir==='out' && step.from ? '<span>'+step.from+'</span>·':'')+'<span>'+step.time+'</span>·'+metaChan+'</div>';
+      break;
+    default:
+      el = document.createElement('div'); el.className = 'item'; el.textContent = JSON.stringify(step);
+  }
+  thread.appendChild(el); requestAnimationFrame(()=>el.classList.add('show')); scrollToEnd();
+}
+function wait(ms){ return new Promise(r=>setTimeout(r, ms / state.speedMult)); }
+function escapeHtml(s){ return s.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+playBtn.addEventListener('click', ()=>{
+  if(!state.current){ selectScenario(SCENARIOS[0].key, true); return; }
+  const scn = SCENARIOS.find(s=>s.key===state.current);
+  if(state.stepIndex >= scn.steps.length){ selectScenario(state.current, true); return; }
+  if(state.isPlaying){ state.isPlaying=false; stopTimer(); setPlayLabel('Play'); liveBadge.style.display='none'; }
+  else { state.isPlaying=true; setPlayLabel('Pause'); liveBadge.style.display='inline-flex'; scheduleNext(200); }
+});
+resetBtn.addEventListener('click', ()=>{
+  if(!state.current){ thread.innerHTML=''; thread.appendChild(intro); progress.style.width='0%'; return; }
+  selectScenario(state.current, false);
+});
+speedSel.addEventListener('change', ()=>{ state.speedMult = parseFloat(speedSel.value) || 1; });
+document.addEventListener('keydown', (e)=>{
+  if(e.target.matches('input,select,textarea')) return;
+  if(e.code === 'Space'){ e.preventDefault(); playBtn.click(); }
+  if(/^Digit[1-5]$/.test(e.code)){
+    const idx = parseInt(e.code.replace('Digit',''),10) - 1;
+    if(SCENARIOS[idx]) selectScenario(SCENARIOS[idx].key, true);
+  }
+});
+</script>
+
+<script>
+(function(){
+  const SITE_HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ag roofing guys — Free Roofing Quote in San Bernardino, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
   :root{
     --bg:#07202f;
     --bg-2:#092838;
@@ -154,7 +563,7 @@
     linear-gradient(180deg, rgba(2,12,20,.5) 0%, rgba(2,12,20,0) 25%, rgba(2,12,20,0) 60%, rgba(2,12,20,.92) 100%);
     pointer-events:none;
   }
-  .hero-scrim::after{content:&quot;&quot;;position:absolute;inset:0;background:
+  .hero-scrim::after{content:"";position:absolute;inset:0;background:
     radial-gradient(900px 500px at 15% 20%, rgba(34,211,238,.14), transparent 60%);
     mix-blend-mode:screen;
   }
@@ -188,7 +597,7 @@
 
   /* ============ BIG STRIP ============ */
   .big-strip{position:relative;background:var(--bg-2);padding:48px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
-  .big-strip::before{content:&quot;&quot;;position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(34,211,238,.08) 1px, transparent 1px);background-size:28px 28px;opacity:.6;mask-image:radial-gradient(ellipse at center, #000 20%, transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center, #000 20%, transparent 70%)}
+  .big-strip::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(34,211,238,.08) 1px, transparent 1px);background-size:28px 28px;opacity:.6;mask-image:radial-gradient(ellipse at center, #000 20%, transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center, #000 20%, transparent 70%)}
   .big-strip h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(44px,8vw,110px);text-align:center;letter-spacing:-1px;color:#fff;line-height:1}
   .big-strip h2 em{font-style:normal;color:var(--sand);position:relative;display:inline-block}
 
@@ -256,7 +665,7 @@
   .survey-copy{text-align:center;color:var(--ink-dim);font-size:16px;margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto}
 
   .survey{background:linear-gradient(180deg,rgba(10,51,87,.92) 0%, rgba(13,63,106,.95) 100%);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.14);border-radius:22px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.65), 0 0 0 1px rgba(34,211,238,.08);position:relative}
-  .survey::before{content:&quot;&quot;;position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(180deg,rgba(34,211,238,.4),rgba(255,255,255,0) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .survey::before{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(180deg,rgba(34,211,238,.4),rgba(255,255,255,0) 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
   .survey-head{padding:22px 26px 18px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.14)}
   .survey-head h3{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
   .survey-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px}
@@ -359,7 +768,7 @@
   .work-inner{max-width:1240px;margin:0 auto}
   .work-head{text-align:center;margin-bottom:48px}
   .work-sub{text-transform:uppercase;letter-spacing:3px;color:var(--ink-mute);font-size:12px;font-weight:700;margin:48px 0 24px;text-align:center;position:relative}
-  .work-sub::before,.work-sub::after{content:&quot;&quot;;position:absolute;top:50%;width:min(80px,15vw);height:1px;background:var(--line)}
+  .work-sub::before,.work-sub::after{content:"";position:absolute;top:50%;width:min(80px,15vw);height:1px;background:var(--line)}
   .work-sub::before{left:calc(50% - min(140px,22vw))}
   .work-sub::after{right:calc(50% - min(140px,22vw))}
 
@@ -368,10 +777,10 @@
   .section-eyebrow{display:inline-block;color:var(--sand-dim);font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;margin-bottom:14px}
   .section-h{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(36px,4.4vw,58px);text-align:center;text-transform:uppercase;letter-spacing:-.5px;margin-bottom:40px;line-height:1;position:relative}
   .section-h em{font-style:normal;color:var(--sand)}
-  .section-h::after{content:&quot;&quot;;display:block;width:48px;height:2px;background:var(--sand-dim);margin:22px auto 0;opacity:.5}
+  .section-h::after{content:"";display:block;width:48px;height:2px;background:var(--sand-dim);margin:22px auto 0;opacity:.5}
   .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .review{position:relative;background:linear-gradient(180deg,var(--card) 0%, var(--card-2) 100%);border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;overflow:hidden;isolation:isolate}
-  .review::before{content:&quot;\201C&quot;;position:absolute;top:-10px;left:20px;font-family:Georgia,serif;font-weight:400;font-size:72px;line-height:1;color:var(--sand);opacity:.14;pointer-events:none}
+  .review::before{content:"\\201C";position:absolute;top:-10px;left:20px;font-family:Georgia,serif;font-weight:400;font-size:72px;line-height:1;color:var(--sand);opacity:.14;pointer-events:none}
   .review:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.3);box-shadow:0 18px 44px rgba(0,0,0,.35)}
   .review .stars{margin-bottom:14px;gap:3px}
   .review p{font-size:15px;line-height:1.6;color:var(--ink);margin-bottom:22px}
@@ -405,7 +814,7 @@
   .faq[open]{border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.04)}
   .faq summary{list-style:none;cursor:pointer;padding:20px 56px 20px 24px;font-weight:700;font-size:15px;color:#fff;position:relative;outline:none;line-height:1.4}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:&quot;+&quot;;position:absolute;right:20px;top:50%;transform:translateY(-50%);width:30px;height:30px;background:rgba(34,211,238,.14);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:22px;font-weight:400;line-height:1;transition:transform .25s cubic-bezier(.4,0,.2,1)}
+  .faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:30px;height:30px;background:rgba(34,211,238,.14);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:22px;font-weight:400;line-height:1;transition:transform .25s cubic-bezier(.4,0,.2,1)}
   .faq[open] summary::after{transform:translateY(-50%) rotate(45deg)}
   .faq-answer{padding:0 24px 22px}
   .faq-answer p{color:var(--ink-dim);font-size:14px;line-height:1.65}
@@ -523,401 +932,401 @@
     .foot-cta,.area-section,.faq-section{padding:40px 16px}
     .about-section,.work-section,.featured{padding:40px 16px}
   }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
+<\/style>
+</head>
+<body>
 
 
-&lt;!-- nav --&gt;
-&lt;nav class=&quot;nav&quot;&gt;
-  &lt;div class=&quot;nav-inner&quot;&gt;
-    &lt;div class=&quot;logo&quot;&gt;
-&lt;img class=&quot;logo-img&quot; src=&quot;https://files.leadconnectorhq.com/file/6b231eb1e58ef61ceeffebdf/ag-roofing-guys-logo-3.png&quot; alt=&quot;ag roofing guys&quot; /&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;nav-links&quot;&gt;
-      &lt;a href=&quot;#work&quot;&gt;Heating&lt;/a&gt;
-      &lt;a href=&quot;#work&quot;&gt;Cooling&lt;/a&gt;
-      &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;
-      &lt;a href=&quot;#faqs&quot;&gt;FAQs&lt;/a&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;nav-cta&quot;&gt;
-      &lt;a class=&quot;btn btn-cta nav-book&quot; href=&quot;#book&quot;&gt;GET A FREE QUOTE&lt;/a&gt;
-      &lt;a class=&quot;btn btn-cta nav-call&quot; href=&quot;tel:9097517104&quot;&gt;
-        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0122 16.92z&quot;/&gt;&lt;/svg&gt;
+<!-- nav -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+<img class="logo-img" src="https://files.leadconnectorhq.com/file/6b2320185420d791db78fa76/ag-roofing-guys-logo-4.png" alt="ag roofing guys" />
+    </div>
+    <div class="nav-links">
+      <a href="#work">Heating</a>
+      <a href="#work">Cooling</a>
+      <a href="#about">About</a>
+      <a href="#faqs">FAQs</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-cta nav-book" href="#book">GET A FREE QUOTE</a>
+      <a class="btn btn-cta nav-call" href="tel:9097517104">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0122 16.92z"/></svg>
         Call Us
-      &lt;/a&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/nav&gt;
+      </a>
+    </div>
+  </div>
+</nav>
 
-&lt;!-- hero --&gt;
-&lt;section class=&quot;hero&quot;&gt;
-  &lt;div class=&quot;hero-bg&quot;&gt;
-    &lt;img src=&quot;https://files.leadconnectorhq.com/file/6b22fc666d7ec56cae2a2dfe/niche-roofing-hero.png&quot; alt=&quot;ag roofing guys hero&quot; /&gt;
-  &lt;/div&gt;
-  &lt;div class=&quot;hero-scrim&quot;&gt;&lt;/div&gt;
+<!-- hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://files.leadconnectorhq.com/file/6b22fc666d7ec56cae2a2dfe/niche-roofing-hero.png" alt="ag roofing guys hero" />
+  </div>
+  <div class="hero-scrim"></div>
 
-  &lt;div class=&quot;hero-grid&quot;&gt;
-    &lt;div class=&quot;hero-left&quot;&gt;
-      &lt;h1 class=&quot;hero-h&quot;&gt;
-        ROOFING&lt;br&gt;
-        &lt;span class=&quot;accent-wrap&quot;&gt;&lt;span class=&quot;accent&quot;&gt;BUILT TO LAST&lt;/span&gt;&lt;/span&gt;
-      &lt;/h1&gt;
-      &lt;p class=&quot;hero-sub&quot;&gt;
-        Full roof replacements, storm-damage repairs, and insurance claims across San Bernardino — GAF/CertainTeed warranties included.&lt;b&gt;Same-week appointments.&lt;/b&gt; Flat-rate pricing. Every detail backed by a satisfaction guarantee.
-      &lt;/p&gt;
+  <div class="hero-grid">
+    <div class="hero-left">
+      <h1 class="hero-h">
+        ROOFING<br>
+        <span class="accent-wrap"><span class="accent">BUILT TO LAST</span></span>
+      </h1>
+      <p class="hero-sub">
+        Full roof replacements, storm-damage repairs, and insurance claims across San Bernardino — GAF/CertainTeed warranties included.<b>Same-week appointments.</b> Flat-rate pricing. Every detail backed by a satisfaction guarantee.
+      </p>
 
-      &lt;div class=&quot;hero-ctas&quot;&gt;
-        &lt;a href=&quot;#book&quot; class=&quot;btn btn-cta btn-xl&quot;&gt;
+      <div class="hero-ctas">
+        <a href="#book" class="btn btn-cta btn-xl">
           BOOK MY DETAIL
-          &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot;&gt;&lt;path d=&quot;M5 12h14M13 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;
-        &lt;/a&gt;
-        &lt;a href=&quot;#work&quot; class=&quot;btn btn-ghost btn-xl&quot;&gt;SEE OUR WORK&lt;/a&gt;
-      &lt;/div&gt;
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#work" class="btn btn-ghost btn-xl">SEE OUR WORK</a>
+      </div>
 
-      &lt;div class=&quot;trust-row&quot;&gt;
-        &lt;div style=&quot;display:flex;align-items:center;gap:10px&quot;&gt;
-          &lt;div class=&quot;stars&quot;&gt;
-            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-          &lt;/div&gt;
-          &lt;div class=&quot;trust-meta&quot;&gt;&lt;b&gt;4.9&lt;/b&gt; &amp;nbsp;·&amp;nbsp; 318 verified Google reviews&lt;/div&gt;
-        &lt;/div&gt;
-        &lt;div class=&quot;licensed&quot;&gt;
-          &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot;&gt;&lt;path d=&quot;M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z&quot;/&gt;&lt;/svg&gt;
-          Licensed &amp;amp; Insured &amp;nbsp;·&amp;nbsp;  MA Reg · Bonded &amp; Insured
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
+      <div class="trust-row">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="stars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+          </div>
+          <div class="trust-meta"><b>4.9</b> &nbsp;·&nbsp; 318 verified Google reviews</div>
+        </div>
+        <div class="licensed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Licensed &amp; Insured &nbsp;·&nbsp;  MA Reg · Bonded & Insured
+        </div>
+      </div>
+    </div>
 
-    &lt;!-- OPT-IN FORM (right column of hero) --&gt;
-    &lt;div class=&quot;hero-form-col&quot; id=&quot;book&quot;&gt;
-      &lt;div class=&quot;survey&quot; id=&quot;survey&quot;&gt;
-        &lt;div class=&quot;survey-head&quot;&gt;
-          &lt;h3 id=&quot;headlineH3&quot;&gt;Get Your Free Roofing Quote&lt;/h3&gt;
-          &lt;div class=&quot;survey-meta&quot;&gt;
-            &lt;div class=&quot;step-label&quot;&gt;Step &lt;b id=&quot;stepNum&quot;&gt;1&lt;/b&gt; of &lt;b id=&quot;stepTotal&quot;&gt;4&lt;/b&gt;&lt;/div&gt;
-            &lt;div class=&quot;no-pressure&quot;&gt;Free&lt;span class=&quot;sep&quot;&gt;·&lt;/span&gt;No pressure&lt;/div&gt;
-          &lt;/div&gt;
-          &lt;div class=&quot;progress&quot;&gt;&lt;div class=&quot;progress-bar&quot; id=&quot;progressBar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;/div&gt;
+    <!-- OPT-IN FORM (right column of hero) -->
+    <div class="hero-form-col" id="book">
+      <div class="survey" id="survey">
+        <div class="survey-head">
+          <h3 id="headlineH3">Get Your Free Roofing Quote</h3>
+          <div class="survey-meta">
+            <div class="step-label">Step <b id="stepNum">1</b> of <b id="stepTotal">4</b></div>
+            <div class="no-pressure">Free<span class="sep">·</span>No pressure</div>
+          </div>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
 
-        &lt;div class=&quot;survey-body&quot;&gt;
+        <div class="survey-body">
 
-          &lt;!-- STEP 1 — What do you need? (6 options, dynamic per trade) --&gt;
-          &lt;div class=&quot;step active&quot; data-step=&quot;1&quot;&gt;
-            &lt;div class=&quot;q&quot;&gt;What do you need help with?&lt;/div&gt;
-            &lt;div class=&quot;opts&quot;&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;Full Replacement&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M3 11l9-7 9 7v10H3z&quot;/&gt;&lt;path d=&quot;M9 21v-7h6v7&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;Full Replacement&lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;Storm Damage&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4L15 12l-3-3z&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;Storm Damage&lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;Repairs &amp;amp; Leaks&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;Repairs &amp;amp; Leaks&lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;Gutters&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M13 2L3 14h7l-1 8 10-12h-7z&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;Gutters&lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;Inspections&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;path d=&quot;M8 12l3 3 5-5&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;Inspections&lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;Warranties&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;4&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M16 2v4M8 2v4M3 10h18&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;Warranties&lt;/div&gt;
-              &lt;/div&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+          <!-- STEP 1 — What do you need? (6 options, dynamic per trade) -->
+          <div class="step active" data-step="1">
+            <div class="q">What do you need help with?</div>
+            <div class="opts">
+              <div class="opt" data-val="Full Replacement">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-7h6v7"/></svg>
+                <div class="opt-label">Full Replacement</div>
+              </div>
+              <div class="opt" data-val="Storm Damage">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4L15 12l-3-3z"/></svg>
+                <div class="opt-label">Storm Damage</div>
+              </div>
+              <div class="opt" data-val="Repairs &amp; Leaks">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <div class="opt-label">Repairs &amp; Leaks</div>
+              </div>
+              <div class="opt" data-val="Gutters">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+                <div class="opt-label">Gutters</div>
+              </div>
+              <div class="opt" data-val="Inspections">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+                <div class="opt-label">Inspections</div>
+              </div>
+              <div class="opt" data-val="Warranties">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <div class="opt-label">Warranties</div>
+              </div>
+            </div>
+          </div>
 
-          &lt;!-- STEP 2 — Timing (universal) --&gt;
-          &lt;div class=&quot;step&quot; data-step=&quot;2&quot;&gt;
-            &lt;div class=&quot;q&quot;&gt;When would you like to get started?&lt;/div&gt;
-            &lt;div class=&quot;q-sub&quot;&gt;Honest answer here helps us hold your spot.&lt;/div&gt;
-            &lt;div class=&quot;opts two&quot;&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;ASAP (within 2 weeks)&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M13 2L3 14h7l-1 8 10-12h-7z&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;ASAP (within 2 weeks)&lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;Within 1 month&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;4&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M16 2v4M8 2v4M3 10h18&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;Within 1 month&lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;This season (next 3 months)&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;path d=&quot;M12 6v6l4 2&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;This season (next 3 months)&lt;/div&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;opt&quot; data-val=&quot;Just exploring&quot;&gt;
-                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;m21 21-4.3-4.3&quot;/&gt;&lt;/svg&gt;
-                &lt;div class=&quot;opt-label&quot;&gt;Just exploring&lt;/div&gt;
-              &lt;/div&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+          <!-- STEP 2 — Timing (universal) -->
+          <div class="step" data-step="2">
+            <div class="q">When would you like to get started?</div>
+            <div class="q-sub">Honest answer here helps us hold your spot.</div>
+            <div class="opts two">
+              <div class="opt" data-val="ASAP (within 2 weeks)">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+                <div class="opt-label">ASAP (within 2 weeks)</div>
+              </div>
+              <div class="opt" data-val="Within 1 month">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <div class="opt-label">Within 1 month</div>
+              </div>
+              <div class="opt" data-val="This season (next 3 months)">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <div class="opt-label">This season (next 3 months)</div>
+              </div>
+              <div class="opt" data-val="Just exploring">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <div class="opt-label">Just exploring</div>
+              </div>
+            </div>
+          </div>
 
-          &lt;!-- STEP 3 — Contact (name/email/phone + consent) --&gt;
-          &lt;div class=&quot;step&quot; data-step=&quot;3&quot;&gt;
-            &lt;div class=&quot;q&quot;&gt;Where should Andrew reach you?&lt;/div&gt;
-            &lt;div class=&quot;q-sub&quot;&gt;We'll confirm your free roofing service consultation within &lt;b style=&quot;color:#fff&quot;&gt;24 hours&lt;/b&gt;.&lt;/div&gt;
-            &lt;div class=&quot;field-row&quot;&gt;
-              &lt;input type=&quot;text&quot; class=&quot;field&quot; id=&quot;fullName&quot; placeholder=&quot;Full name&quot; autocomplete=&quot;name&quot; /&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;field-row&quot;&gt;
-              &lt;input type=&quot;email&quot; class=&quot;field&quot; id=&quot;email&quot; placeholder=&quot;Email address&quot; autocomplete=&quot;email&quot; /&gt;
-            &lt;/div&gt;
-            &lt;div class=&quot;field-row&quot;&gt;
-              &lt;input type=&quot;tel&quot; class=&quot;field&quot; id=&quot;phone&quot; placeholder=&quot;Mobile phone&quot; autocomplete=&quot;tel&quot; /&gt;
-            &lt;/div&gt;
+          <!-- STEP 3 — Contact (name/email/phone + consent) -->
+          <div class="step" data-step="3">
+            <div class="q">Where should Andrew reach you?</div>
+            <div class="q-sub">We'll confirm your free roofing service consultation within <b style="color:#fff">24 hours</b>.</div>
+            <div class="field-row">
+              <input type="text" class="field" id="fullName" placeholder="Full name" autocomplete="name" />
+            </div>
+            <div class="field-row">
+              <input type="email" class="field" id="email" placeholder="Email address" autocomplete="email" />
+            </div>
+            <div class="field-row">
+              <input type="tel" class="field" id="phone" placeholder="Mobile phone" autocomplete="tel" />
+            </div>
 
-            &lt;div class=&quot;consent&quot; id=&quot;consent&quot; tabindex=&quot;0&quot; role=&quot;checkbox&quot; aria-checked=&quot;false&quot;&gt;
-              &lt;div class=&quot;consent-box&quot;&gt;
-                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;3.2&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;
-              &lt;/div&gt;
-              &lt;div class=&quot;consent-text&quot;&gt;
-                &lt;b&gt;I agree to receive text messages &amp;amp; calls from ag roofing guys&lt;/b&gt;
-                By checking this box, I consent to receive SMS messages and calls from ag roofing guys at the number provided — including appointment reminders and consultation details. Message frequency varies. Message &amp;amp; data rates may apply. Reply &lt;b style=&quot;display:inline&quot;&gt;STOP&lt;/b&gt; to opt out at any time. See our &lt;a href=&quot;#&quot; style=&quot;color:var(--cyan);text-decoration:underline&quot;&gt;Privacy Policy&lt;/a&gt; and &lt;a href=&quot;#&quot; style=&quot;color:var(--cyan);text-decoration:underline&quot;&gt;Terms&lt;/a&gt;.
-              &lt;/div&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+            <div class="consent" id="consent" tabindex="0" role="checkbox" aria-checked="false">
+              <div class="consent-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div class="consent-text">
+                <b>I agree to receive text messages &amp; calls from ag roofing guys</b>
+                By checking this box, I consent to receive SMS messages and calls from ag roofing guys at the number provided — including appointment reminders and consultation details. Message frequency varies. Message &amp; data rates may apply. Reply <b style="display:inline">STOP</b> to opt out at any time. See our <a href="#" style="color:var(--cyan);text-decoration:underline">Privacy Policy</a> and <a href="#" style="color:var(--cyan);text-decoration:underline">Terms</a>.
+              </div>
+            </div>
+          </div>
 
-          &lt;!-- STEP 4 — Thank you / success --&gt;
-          &lt;div class=&quot;step&quot; data-step=&quot;4&quot;&gt;
-            &lt;div class=&quot;final-success&quot;&gt;
-              &lt;div class=&quot;success-icon&quot;&gt;
-                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.8&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;
-              &lt;/div&gt;
-              &lt;h4&gt;You're all set&lt;/h4&gt;
-              &lt;p&gt;Andrew will reach out within &lt;b style=&quot;color:#fff&quot;&gt;24 hours&lt;/b&gt; at the number provided. Expect a quick call to lock in a free consultation at your home.&lt;/p&gt;
-              &lt;p style=&quot;margin-top:14px&quot;&gt;Prefer to talk now? &lt;a href=&quot;tel:+19097517104&quot; style=&quot;color:var(--cyan);text-decoration:underline;font-weight:600&quot;&gt;(909) 751-7104&lt;/a&gt;&lt;/p&gt;
-            &lt;/div&gt;
-          &lt;/div&gt;
+          <!-- STEP 4 — Thank you / success -->
+          <div class="step" data-step="4">
+            <div class="final-success">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <h4>You're all set</h4>
+              <p>Andrew will reach out within <b style="color:#fff">24 hours</b> at the number provided. Expect a quick call to lock in a free consultation at your home.</p>
+              <p style="margin-top:14px">Prefer to talk now? <a href="tel:+19097517104" style="color:var(--cyan);text-decoration:underline;font-weight:600">(909) 751-7104</a></p>
+            </div>
+          </div>
 
-        &lt;/div&gt;
+        </div>
 
-        &lt;div class=&quot;survey-foot&quot; id=&quot;surveyFoot&quot;&gt;
-          &lt;button class=&quot;btn-back&quot; id=&quot;backBtn&quot; disabled&gt;
-            &lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M19 12H5M12 5l-7 7 7 7&quot;/&gt;&lt;/svg&gt;
+        <div class="survey-foot" id="surveyFoot">
+          <button class="btn-back" id="backBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
             Back
-          &lt;/button&gt;
-          &lt;button class=&quot;btn-next&quot; id=&quot;nextBtn&quot; disabled&gt;
+          </button>
+          <button class="btn-next" id="nextBtn" disabled>
             Next
-            &lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M5 12h14M13 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;
-          &lt;/button&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
-  &lt;/div&gt;
-&lt;/section&gt;
-
-
-
-&lt;!-- featured transformation --&gt;
-&lt;section class=&quot;featured&quot;&gt;
-  &lt;div class=&quot;featured-inner&quot;&gt;
-    &lt;div class=&quot;featured-head&quot;&gt;
-      &lt;div class=&quot;section-eyebrow&quot;&gt;Featured Build · San Bernardino&lt;/div&gt;
-      &lt;h2 class=&quot;section-h&quot;&gt;From Daily Driver to Showroom Shine&lt;/h2&gt;
-      &lt;p class=&quot;featured-copy&quot;&gt;A complete exterior + interior detail delivered right in the driveway — paint decontaminated and polished, wheels detailed, interior vacuumed and conditioned, glass streak-free. Drag the slider to see the difference.&lt;/p&gt;
-    &lt;/div&gt;
-
-    &lt;div class=&quot;featured-grid&quot;&gt;
-      &lt;!-- before/after slider --&gt;
-      &lt;div class=&quot;ba-slider&quot; id=&quot;baSlider&quot;&gt;
-        &lt;img class=&quot;ba-after&quot; src=&quot;https://files.leadconnectorhq.com/file/6b22fc6908b5b4cd19d9f7e9/niche-roofing-after.png&quot; alt=&quot;After — freshly detailed SUV&quot; /&gt;
-        &lt;img class=&quot;ba-before&quot; src=&quot;https://files.leadconnectorhq.com/file/6b22fc68e58ef61ceefb785f/niche-roofing-before.png&quot; alt=&quot;Before — dirty kitchen with greasy stovetop and cluttered counters&quot; /&gt;
-        &lt;div class=&quot;ba-handle&quot;&gt;
-          &lt;div class=&quot;ba-knob&quot;&gt;
-            &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18&quot;/&gt;&lt;/svg&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-
-      &lt;!-- highlights --&gt;
-      &lt;div class=&quot;featured-list&quot;&gt;
-      &lt;div class=&quot;feature-card&quot;&gt;
-        &lt;div class=&quot;feature-num&quot;&gt;01&lt;/div&gt;
-        &lt;h3&gt;Full Replacement&lt;/h3&gt;
-        &lt;p&gt;Tear-off and re-roof with architectural shingles, metal, or tile.&lt;/p&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;feature-card&quot;&gt;
-        &lt;div class=&quot;feature-num&quot;&gt;02&lt;/div&gt;
-        &lt;h3&gt;Storm Damage&lt;/h3&gt;
-        &lt;p&gt;Insurance-claim roofs, hail, wind, and tree-impact repairs.&lt;/p&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;feature-card&quot;&gt;
-        &lt;div class=&quot;feature-num&quot;&gt;03&lt;/div&gt;
-        &lt;h3&gt;Repairs &amp;amp; Leaks&lt;/h3&gt;
-        &lt;p&gt;Flashing, boot repairs, missing shingles, and valley re-work.&lt;/p&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;feature-card&quot;&gt;
-        &lt;div class=&quot;feature-num&quot;&gt;04&lt;/div&gt;
-        &lt;h3&gt;Gutters&lt;/h3&gt;
-        &lt;p&gt;Seamless gutter install, guards, and downspout re-routing.&lt;/p&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;feature-card&quot;&gt;
-        &lt;div class=&quot;feature-num&quot;&gt;05&lt;/div&gt;
-        &lt;h3&gt;Inspections&lt;/h3&gt;
-        &lt;p&gt;Pre-purchase inspections and annual maintenance checks.&lt;/p&gt;
-      &lt;/div&gt;
-      &lt;div class=&quot;feature-card&quot;&gt;
-        &lt;div class=&quot;feature-num&quot;&gt;06&lt;/div&gt;
-        &lt;h3&gt;Warranties&lt;/h3&gt;
-        &lt;p&gt;Material + workmanship warranties backed by the manufacturer.&lt;/p&gt;
-      &lt;/div&gt;
-&lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
+  </div>
+</section>
 
 
-&lt;!-- our work: gallery + reviews combined --&gt;
-&lt;section class=&quot;work-section&quot; id=&quot;work&quot;&gt;
- &lt;div class=&quot;work-inner&quot;&gt;
-  &lt;div class=&quot;work-head&quot;&gt;
-    &lt;div class=&quot;section-eyebrow&quot;&gt;Our Work · 4.9 ★★★★★ · 318 reviews&lt;/div&gt;
-    &lt;h2 class=&quot;section-h&quot;&gt;Jobs We've Done &amp;amp; What   MA Homeowners Say&lt;/h2&gt;
-  &lt;/div&gt;
 
-  &lt;div class=&quot;gallery-grid&quot; id=&quot;gallery&quot;&gt;
-    &lt;div class=&quot;gallery-item&quot; data-idx=&quot;0&quot;&gt;
-      &lt;img src=&quot;https://files.leadconnectorhq.com/file/6b22fc6a918af07a5304e9b2/niche-roofing-testimonial-1.png&quot; alt=&quot;Clean luxury SUV interior after detail&quot; loading=&quot;lazy&quot; /&gt;
-      &lt;div class=&quot;zoom&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
-      &lt;div class=&quot;cap&quot;&gt;&lt;b&gt;Full Interior Detail&lt;/b&gt;&lt;span&gt;Hingham · Tahoe · 2026&lt;/span&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;gallery-item&quot; data-idx=&quot;1&quot;&gt;
-      &lt;img src=&quot;https://files.leadconnectorhq.com/file/6b22fc6b6d7ec56cae2a2e84/niche-roofing-testimonial-2.png&quot; alt=&quot;Paint correction in progress on luxury sedan&quot; loading=&quot;lazy&quot; /&gt;
-      &lt;div class=&quot;zoom&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
-      &lt;div class=&quot;cap&quot;&gt;&lt;b&gt;Paint Correction + Ceramic&lt;/b&gt;&lt;span&gt;Milton · BMW 5-Series · 2026&lt;/span&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;gallery-item&quot; data-idx=&quot;2&quot;&gt;
-      &lt;img src=&quot;https://files.leadconnectorhq.com/file/6b22fc6c6d7ec56cae2a2eb4/niche-roofing-testimonial-3.png&quot; alt=&quot;Freshly detailed wheel and tire close-up&quot; loading=&quot;lazy&quot; /&gt;
-      &lt;div class=&quot;zoom&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
-      &lt;div class=&quot;cap&quot;&gt;&lt;b&gt;Wheel + Tire Detail&lt;/b&gt;&lt;span&gt;Holbrook · Audi A6 · 2026&lt;/span&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;gallery-item&quot; data-idx=&quot;3&quot;&gt;
-      &lt;img src=&quot;https://files.leadconnectorhq.com/file/6b22fc6d08b5b4cd19d9f89d/niche-roofing-testimonial-4.png&quot; alt=&quot;Freshly detailed engine bay&quot; loading=&quot;lazy&quot; /&gt;
-      &lt;div class=&quot;zoom&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
-      &lt;div class=&quot;cap&quot;&gt;&lt;b&gt;Engine Bay Detail&lt;/b&gt;&lt;span&gt;Boston · Ford F-150 · 2026&lt;/span&gt;&lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
+<!-- featured transformation -->
+<section class="featured">
+  <div class="featured-inner">
+    <div class="featured-head">
+      <div class="section-eyebrow">Featured Build · San Bernardino</div>
+      <h2 class="section-h">From Daily Driver to Showroom Shine</h2>
+      <p class="featured-copy">A complete exterior + interior detail delivered right in the driveway — paint decontaminated and polished, wheels detailed, interior vacuumed and conditioned, glass streak-free. Drag the slider to see the difference.</p>
+    </div>
 
-  &lt;div class=&quot;work-sub&quot;&gt;What   MA Homeowners Say&lt;/div&gt;
+    <div class="featured-grid">
+      <!-- before/after slider -->
+      <div class="ba-slider" id="baSlider">
+        <img class="ba-after" src="https://files.leadconnectorhq.com/file/6b22fc6908b5b4cd19d9f7e9/niche-roofing-after.png" alt="After — freshly detailed SUV" />
+        <img class="ba-before" src="https://files.leadconnectorhq.com/file/6b22fc68e58ef61ceefb785f/niche-roofing-before.png" alt="Before — dirty kitchen with greasy stovetop and cluttered counters" />
+        <div class="ba-handle">
+          <div class="ba-knob">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>
+          </div>
+        </div>
+      </div>
 
-  &lt;div class=&quot;review-grid&quot;&gt;
-    &lt;div class=&quot;review&quot;&gt;
-      &lt;div class=&quot;stars&quot;&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-      &lt;/div&gt;
-      &lt;p&gt;&quot;Hailstorm took out the roof. Andrew&amp;#x27;s crew handled the insurance adjuster and had us re-roofed in two days.&quot;&lt;/p&gt;
-      &lt;div class=&quot;review-by&quot;&gt;&lt;div class=&quot;avatar&quot;&gt;CG&lt;/div&gt;&lt;div&gt;&lt;b&gt;Chris G.&lt;/b&gt;&lt;br&gt;San Bernardino&lt;/div&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;review&quot;&gt;
-      &lt;div class=&quot;stars&quot;&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-      &lt;/div&gt;
-      &lt;p&gt;&quot;Clean tear-off, nothing left in the yard, every nail picked up with a magnet sweep. Impressed.&quot;&lt;/p&gt;
-      &lt;div class=&quot;review-by&quot;&gt;&lt;div class=&quot;avatar&quot;&gt;LF&lt;/div&gt;&lt;div&gt;&lt;b&gt;Lauren F.&lt;/b&gt;&lt;br&gt;San Bernardino&lt;/div&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class=&quot;review&quot;&gt;
-      &lt;div class=&quot;stars&quot;&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-        &lt;svg width=&quot;18&quot; height=&quot;18&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;#fbbf24&quot;&gt;&lt;polygon points=&quot;12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9&quot;/&gt;&lt;/svg&gt;
-      &lt;/div&gt;
-      &lt;p&gt;&quot;Second opinion saved us $8k — the first roofer wanted a full tear-off, Andrew did a targeted repair that held up fine.&quot;&lt;/p&gt;
-      &lt;div class=&quot;review-by&quot;&gt;&lt;div class=&quot;avatar&quot;&gt;SI&lt;/div&gt;&lt;div&gt;&lt;b&gt;Sam I.&lt;/b&gt;&lt;br&gt;San Bernardino&lt;/div&gt;&lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
- &lt;/div&gt;
-&lt;/section&gt;
+      <!-- highlights -->
+      <div class="featured-list">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h3>Full Replacement</h3>
+        <p>Tear-off and re-roof with architectural shingles, metal, or tile.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h3>Storm Damage</h3>
+        <p>Insurance-claim roofs, hail, wind, and tree-impact repairs.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h3>Repairs &amp; Leaks</h3>
+        <p>Flashing, boot repairs, missing shingles, and valley re-work.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <h3>Gutters</h3>
+        <p>Seamless gutter install, guards, and downspout re-routing.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">05</div>
+        <h3>Inspections</h3>
+        <p>Pre-purchase inspections and annual maintenance checks.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">06</div>
+        <h3>Warranties</h3>
+        <p>Material + workmanship warranties backed by the manufacturer.</p>
+      </div>
+</div>
+    </div>
+  </div>
+</section>
 
-&lt;!-- lightbox --&gt;
-&lt;div class=&quot;lightbox&quot; id=&quot;lightbox&quot; role=&quot;dialog&quot; aria-label=&quot;Project gallery&quot;&gt;
-  &lt;button class=&quot;lightbox-close&quot; id=&quot;lbClose&quot; aria-label=&quot;Close&quot;&gt;
-    &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M18 6 6 18M6 6l12 12&quot;/&gt;&lt;/svg&gt;
-  &lt;/button&gt;
-  &lt;button class=&quot;lightbox-nav lightbox-prev&quot; id=&quot;lbPrev&quot; aria-label=&quot;Previous&quot;&gt;
-    &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M15 18l-6-6 6-6&quot;/&gt;&lt;/svg&gt;
-  &lt;/button&gt;
-  &lt;img class=&quot;lightbox-img&quot; id=&quot;lbImg&quot; src=&quot;&quot; alt=&quot;&quot; /&gt;
-  &lt;button class=&quot;lightbox-nav lightbox-next&quot; id=&quot;lbNext&quot; aria-label=&quot;Next&quot;&gt;
-    &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M9 6l6 6-6 6&quot;/&gt;&lt;/svg&gt;
-  &lt;/button&gt;
-&lt;/div&gt;
 
-&lt;!-- about + why + faqs --&gt;
-&lt;section class=&quot;about-section&quot; id=&quot;about&quot;&gt;
-  &lt;div class=&quot;about-inner&quot;&gt;
-    &lt;div class=&quot;about-head&quot;&gt;
-      &lt;div class=&quot;section-eyebrow&quot;&gt;About ag roofing guys&lt;/div&gt;
-      &lt;h2 class=&quot;section-h&quot;&gt;Roofing Done Right Across Inland Empire&lt;/h2&gt;
-    &lt;/div&gt;
+<!-- our work: gallery + reviews combined -->
+<section class="work-section" id="work">
+ <div class="work-inner">
+  <div class="work-head">
+    <div class="section-eyebrow">Our Work · 4.9 ★★★★★ · 318 reviews</div>
+    <h2 class="section-h">Jobs We've Done &amp; What   MA Homeowners Say</h2>
+  </div>
 
-    &lt;div class=&quot;about-grid&quot;&gt;
-      &lt;div class=&quot;about-copy&quot;&gt;
-        &lt;p&gt;At ag roofing guys, we take roofing service seriously. Every job in San Bernardino gets the same clean process — upfront scope, flat-rate pricing, and a crew that respects your home. No surprise upcharges, no mystery days.&lt;/p&gt;
-&lt;p&gt;Andrew and the team service Inland Empire with a promise: do the work right the first time, back it in writing, and leave the property cleaner than we found it. Licensed, insured, and fully warrantied — every call, every install.&lt;/p&gt;
-        &lt;div class=&quot;about-img&quot;&gt;
-          &lt;img src=&quot;https://files.leadconnectorhq.com/file/6b231eb218af561da12034c1/ag-roofing-guys-vehicle-3.png&quot; alt=&quot;ag roofing guys service vehicle&quot; loading=&quot;lazy&quot; /&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
+  <div class="gallery-grid" id="gallery">
+    <div class="gallery-item" data-idx="0">
+      <img src="https://files.leadconnectorhq.com/file/6b22fc6a918af07a5304e9b2/niche-roofing-testimonial-1.png" alt="Clean luxury SUV interior after detail" loading="lazy" />
+      <div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7"/></svg></div>
+      <div class="cap"><b>Full Interior Detail</b><span>Hingham · Tahoe · 2026</span></div>
+    </div>
+    <div class="gallery-item" data-idx="1">
+      <img src="https://files.leadconnectorhq.com/file/6b22fc6b6d7ec56cae2a2e84/niche-roofing-testimonial-2.png" alt="Paint correction in progress on luxury sedan" loading="lazy" />
+      <div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7"/></svg></div>
+      <div class="cap"><b>Paint Correction + Ceramic</b><span>Milton · BMW 5-Series · 2026</span></div>
+    </div>
+    <div class="gallery-item" data-idx="2">
+      <img src="https://files.leadconnectorhq.com/file/6b22fc6c6d7ec56cae2a2eb4/niche-roofing-testimonial-3.png" alt="Freshly detailed wheel and tire close-up" loading="lazy" />
+      <div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7"/></svg></div>
+      <div class="cap"><b>Wheel + Tire Detail</b><span>Holbrook · Audi A6 · 2026</span></div>
+    </div>
+    <div class="gallery-item" data-idx="3">
+      <img src="https://files.leadconnectorhq.com/file/6b22fc6d08b5b4cd19d9f89d/niche-roofing-testimonial-4.png" alt="Freshly detailed engine bay" loading="lazy" />
+      <div class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 3h6v6M14 10l7-7M9 21H3v-6M10 14l-7 7"/></svg></div>
+      <div class="cap"><b>Engine Bay Detail</b><span>Boston · Ford F-150 · 2026</span></div>
+    </div>
+  </div>
 
-      &lt;div class=&quot;about-why&quot;&gt;
-        &lt;div class=&quot;why-h&quot;&gt;Why choose us&lt;/div&gt;
-        &lt;div class=&quot;why-intro&quot;&gt;Andrew's been detailing daily drivers, weekend showcars, and small fleets across Inland Empire since 2021.&lt;/div&gt;
-        &lt;ul class=&quot;why-list&quot;&gt;
-          &lt;li&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt; Andrew runs every job personally &amp;mdash; no subcontracted techs&lt;/li&gt;
-          &lt;li&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt; Professional-grade products (Gyeon, CarPro, Koch-Chemie, Sonax)&lt;/li&gt;
-          &lt;li&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt; Self-contained mobile rig &amp;mdash; own water tank, generator, lighting&lt;/li&gt;
-          &lt;li&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt; Flat-rate pricing &amp;mdash; vehicle-type based, no surprise upcharges&lt;/li&gt;
-          &lt;li&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt; Ceramic coating 2 year / 3 year / 5 year options available&lt;/li&gt;
-          &lt;li&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt; Same-week booking &amp;mdash; text me and I'll confirm fast&lt;/li&gt;
-          &lt;li&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.6&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt; Fully insured &amp;mdash; $1M general liability&lt;/li&gt;
-        &lt;/ul&gt;
-        &lt;div class=&quot;why-note&quot;&gt;Free in-driveway walkaround + quote. Andrew will inspect your paint, assess the interior, and send a flat-rate quote the same day &amp;mdash; no deposits required.&lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
+  <div class="work-sub">What   MA Homeowners Say</div>
 
-  &lt;/div&gt;
-&lt;/section&gt;
+  <div class="review-grid">
+    <div class="review">
+      <div class="stars">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+      </div>
+      <p>"Hailstorm took out the roof. Andrew&#x27;s crew handled the insurance adjuster and had us re-roofed in two days."</p>
+      <div class="review-by"><div class="avatar">CG</div><div><b>Chris G.</b><br>San Bernardino</div></div>
+    </div>
+    <div class="review">
+      <div class="stars">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+      </div>
+      <p>"Clean tear-off, nothing left in the yard, every nail picked up with a magnet sweep. Impressed."</p>
+      <div class="review-by"><div class="avatar">LF</div><div><b>Lauren F.</b><br>San Bernardino</div></div>
+    </div>
+    <div class="review">
+      <div class="stars">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><polygon points="12,2 15,9 22,10 17,15 18,22 12,19 6,22 7,15 2,10 9,9"/></svg>
+      </div>
+      <p>"Second opinion saved us $8k — the first roofer wanted a full tear-off, Andrew did a targeted repair that held up fine."</p>
+      <div class="review-by"><div class="avatar">SI</div><div><b>Sam I.</b><br>San Bernardino</div></div>
+    </div>
+  </div>
+ </div>
+</section>
 
-&lt;!-- primary cta (moved above service area) --&gt;
-&lt;section class=&quot;foot-cta&quot;&gt;
-  &lt;div class=&quot;foot-inner&quot;&gt;
-    &lt;h3&gt;Get Your &lt;em&gt;Free Detailing Quote&lt;/em&gt; This Week&lt;/h3&gt;
-    &lt;p&gt;No salesmen. No pressure. Andrew will come to your driveway, inspect the paint + interior, and send a flat-rate quote the same day.&lt;/p&gt;
-    &lt;a href=&quot;#book&quot; class=&quot;btn btn-cta btn-xl&quot;&gt;
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Project gallery">
+  <button class="lightbox-close" id="lbClose" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Previous">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <img class="lightbox-img" id="lbImg" src="" alt="" />
+  <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+</div>
+
+<!-- about + why + faqs -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-head">
+      <div class="section-eyebrow">About ag roofing guys</div>
+      <h2 class="section-h">Roofing Done Right Across Inland Empire</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>At ag roofing guys, we take roofing service seriously. Every job in San Bernardino gets the same clean process — upfront scope, flat-rate pricing, and a crew that respects your home. No surprise upcharges, no mystery days.</p>
+<p>Andrew and the team service Inland Empire with a promise: do the work right the first time, back it in writing, and leave the property cleaner than we found it. Licensed, insured, and fully warrantied — every call, every install.</p>
+        <div class="about-img">
+          <img src="https://files.leadconnectorhq.com/file/6b232019e58ef61cee001813/ag-roofing-guys-vehicle-4.png" alt="ag roofing guys service vehicle" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="about-why">
+        <div class="why-h">Why choose us</div>
+        <div class="why-intro">Andrew's been detailing daily drivers, weekend showcars, and small fleets across Inland Empire since 2021.</div>
+        <ul class="why-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Andrew runs every job personally &mdash; no subcontracted techs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Professional-grade products (Gyeon, CarPro, Koch-Chemie, Sonax)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Self-contained mobile rig &mdash; own water tank, generator, lighting</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Flat-rate pricing &mdash; vehicle-type based, no surprise upcharges</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Ceramic coating 2 year / 3 year / 5 year options available</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Same-week booking &mdash; text me and I'll confirm fast</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg> Fully insured &mdash; $1M general liability</li>
+        </ul>
+        <div class="why-note">Free in-driveway walkaround + quote. Andrew will inspect your paint, assess the interior, and send a flat-rate quote the same day &mdash; no deposits required.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- primary cta (moved above service area) -->
+<section class="foot-cta">
+  <div class="foot-inner">
+    <h3>Get Your <em>Free Detailing Quote</em> This Week</h3>
+    <p>No salesmen. No pressure. Andrew will come to your driveway, inspect the paint + interior, and send a flat-rate quote the same day.</p>
+    <a href="#book" class="btn btn-cta btn-xl">
       BOOK MY DETAIL
-      &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot;&gt;&lt;path d=&quot;M5 12h14M13 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;
-    &lt;/a&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
 
-&lt;!-- service area --&gt;
-&lt;!-- faqs --&gt;
-&lt;footer&gt;
-  © 2026 ag roofing guys · Bonded &amp;amp; Insured in CA · Serving San Bernardino &amp;amp; Inland Empire, CA
-&lt;/footer&gt;
+<!-- service area -->
+<!-- faqs -->
+<footer>
+  © 2026 ag roofing guys · Bonded &amp; Insured in CA · Serving San Bernardino &amp; Inland Empire, CA
+</footer>
 
-&lt;script&gt;
+<script>
 (function(){
   const steps = document.querySelectorAll('.step');
   const QUAL_FULL = [1,2,3,4,5];      // service → qualifier → county → timeline → contact
@@ -937,23 +1346,23 @@
   const foot = document.getElementById('surveyFoot');
 
   function getQualPath(){
-    // Repair / tune-up is always an emergency — skip the &quot;when&quot; question
+    // Repair / tune-up is always an emergency — skip the "when" question
     // No emergency path for detailing — every service runs the full qualifier.
     return QUAL_FULL;
   }
 
   function activateVariantForStep2(){
     const svc = answers.service;
-    const step2 = document.querySelector('.step[data-step=&quot;2&quot;]');
+    const step2 = document.querySelector('.step[data-step="2"]');
     if(!step2 || !svc) return;
-    step2.querySelectorAll('.q-variant').forEach(v=&gt;{
+    step2.querySelectorAll('.q-variant').forEach(v=>{
       v.classList.toggle('active', v.getAttribute('data-for') === svc);
     });
   }
 
   function show(n){
-    steps.forEach(s=&gt;s.classList.remove('active'));
-    const el = document.querySelector('.step[data-step=&quot;'+n+'&quot;]');
+    steps.forEach(s=>s.classList.remove('active'));
+    const el = document.querySelector('.step[data-step="'+n+'"]');
     if(el) el.classList.add('active');
     current = n;
 
@@ -977,7 +1386,7 @@
       foot.style.display='none';
     }
 
-    backBtn.disabled = (n &lt;= 1);
+    backBtn.disabled = (n <= 1);
     updateNextState();
   }
 
@@ -985,7 +1394,7 @@
     const activeStep = document.querySelector('.step.active');
     if(!activeStep){ nextBtn.disabled = true; return; }
     const stepN = parseInt(activeStep.getAttribute('data-step'),10);
-    const nextArrow = '&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M5 12h14M13 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;';
+    const nextArrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>';
 
     if(stepN===1 || stepN===3 || stepN===4){
       const picked = activeStep.querySelector('.opt.selected');
@@ -1001,19 +1410,19 @@
       const email = document.getElementById('email').value.trim();
       const phone = document.getElementById('phone').value.trim();
       const consent = document.getElementById('consent').classList.contains('checked');
-      const okPhone = phone.replace(/\D/g,'').length &gt;= 10;
-      const okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-      const okName = name.split(' ').length &gt;= 2 &amp;&amp; name.length &gt;= 3;
-      nextBtn.disabled = !(okName &amp;&amp; okEmail &amp;&amp; okPhone &amp;&amp; consent);
+      const okPhone = phone.replace(/\\D/g,'').length >= 10;
+      const okEmail = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email);
+      const okName = name.split(' ').length >= 2 && name.length >= 3;
+      nextBtn.disabled = !(okName && okEmail && okPhone && consent);
       nextBtn.innerHTML = 'Pick my booking time '+nextArrow;
     }
   }
 
   // option tiles → select + auto advance
-  document.querySelectorAll('.opt').forEach(opt=&gt;{
-    opt.addEventListener('click', ()=&gt;{
+  document.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
       const scope = opt.closest('.q-variant') || opt.closest('.step');
-      scope.querySelectorAll('.opt').forEach(o=&gt;o.classList.remove('selected'));
+      scope.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
       opt.classList.add('selected');
       const stepEl = opt.closest('.step');
       const stepN = parseInt(stepEl.getAttribute('data-step'),10);
@@ -1024,31 +1433,31 @@
       if(stepN===4) answers.timeline = val;
       answers['step_'+stepN] = val;
       updateNextState();
-      setTimeout(()=&gt;{
+      setTimeout(()=>{
         const path = getQualPath();
         const i = path.indexOf(current);
-        if(i !== -1 &amp;&amp; i &lt; path.length - 1) next();
+        if(i !== -1 && i < path.length - 1) next();
       }, 300);
     });
   });
 
   // contact fields
-  ['fullName','email','phone'].forEach(id=&gt;{
+  ['fullName','email','phone'].forEach(id=>{
     const el = document.getElementById(id);
     if(el){
       el.addEventListener('input', updateNextState);
-      el.addEventListener('keydown', (e)=&gt;{
-        if(e.key === 'Enter' &amp;&amp; !nextBtn.disabled){ e.preventDefault(); next(); }
+      el.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' && !nextBtn.disabled){ e.preventDefault(); next(); }
       });
     }
   });
 
   // auto-format phone
-  document.getElementById('phone').addEventListener('input', (e)=&gt;{
-    let v = e.target.value.replace(/\D/g,'').slice(0,10);
-    if(v.length &gt;= 7) v = `(${v.slice(0,3)}) ${v.slice(3,6)}-${v.slice(6)}`;
-    else if(v.length &gt;= 4) v = `(${v.slice(0,3)}) ${v.slice(3)}`;
-    else if(v.length &gt;= 1) v = `(${v}`;
+  document.getElementById('phone').addEventListener('input', (e)=>{
+    let v = e.target.value.replace(/\\D/g,'').slice(0,10);
+    if(v.length >= 7) v = \`(\${v.slice(0,3)}) \${v.slice(3,6)}-\${v.slice(6)}\`;
+    else if(v.length >= 4) v = \`(\${v.slice(0,3)}) \${v.slice(3)}\`;
+    else if(v.length >= 1) v = \`(\${v}\`;
     e.target.value = v;
     updateNextState();
   });
@@ -1061,14 +1470,14 @@
     updateNextState();
   }
   consentEl.addEventListener('click', toggleConsent);
-  consentEl.addEventListener('keydown', (e)=&gt;{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleConsent(); }});
+  consentEl.addEventListener('keydown', (e)=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleConsent(); }});
 
   function next(){
     const path = getQualPath();
     const i = path.indexOf(current);
     if(i === -1) return;
 
-    if(i &lt; path.length - 1){
+    if(i < path.length - 1){
       show(path[i + 1]);
       return;
     }
@@ -1086,8 +1495,8 @@
   function back(){
     const path = getQualPath();
     const i = path.indexOf(current);
-    if(i &gt; 0) show(path[i - 1]);
-    else if(current &gt; 1 &amp;&amp; i === -1) show(current - 1);
+    if(i > 0) show(path[i - 1]);
+    else if(current > 1 && i === -1) show(current - 1);
   }
 
   nextBtn.addEventListener('click', next);
@@ -1111,24 +1520,24 @@
     const today = new Date();
     let shown = 0;
     let offset = 1; // start tomorrow
-    while(shown &lt; 7){
+    while(shown < 7){
       const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset);
       offset++;
       if(d.getDay() === 0){ continue; } // skip Sundays
       const btn = document.createElement('div');
       btn.className = 'day';
-      btn.innerHTML = `&lt;div class=&quot;day-dow&quot;&gt;${DOW[d.getDay()]}&lt;/div&gt;&lt;div class=&quot;day-num&quot;&gt;${d.getDate()}&lt;/div&gt;&lt;div class=&quot;day-month&quot;&gt;${MONTHS[d.getMonth()]}&lt;/div&gt;`;
-      btn.addEventListener('click', ()=&gt;{ selectDate(d, btn); });
+      btn.innerHTML = \`<div class="day-dow">\${DOW[d.getDay()]}</div><div class="day-num">\${d.getDate()}</div><div class="day-month">\${MONTHS[d.getMonth()]}</div>\`;
+      btn.addEventListener('click', ()=>{ selectDate(d, btn); });
       dayGrid.appendChild(btn);
       shown++;
     }
   }
 
   function selectDate(d, btn){
-    document.querySelectorAll('.day').forEach(b=&gt;b.classList.remove('selected'));
+    document.querySelectorAll('.day').forEach(b=>b.classList.remove('selected'));
     btn.classList.add('selected');
     booking.date = d.toISOString();
-    const label = `${DOW[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`;
+    const label = \`\${DOW[d.getDay()]}, \${MONTHS[d.getMonth()]} \${d.getDate()}\`;
     booking.dateLabel = label;
     dateLabel.textContent = '· ' + label;
     buildSlots(d);
@@ -1136,7 +1545,7 @@
   }
 
   const SLOT_TIMES = ['9:00 AM','10:00 AM','11:00 AM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
-  // pseudo-random &quot;taken&quot; slots so the calendar feels real
+  // pseudo-random "taken" slots so the calendar feels real
   function hashTaken(d){
     const seed = d.getDate() + d.getMonth()*31;
     const taken = new Set();
@@ -1149,13 +1558,13 @@
   function buildSlots(d){
     timeGrid.innerHTML = '';
     const taken = hashTaken(d);
-    SLOT_TIMES.forEach(t=&gt;{
+    SLOT_TIMES.forEach(t=>{
       const el = document.createElement('div');
       el.className = 'slot' + (taken.has(t) ? ' taken' : '');
       el.textContent = t;
       if(!taken.has(t)){
-        el.addEventListener('click', ()=&gt;{
-          document.querySelectorAll('.slot').forEach(s=&gt;s.classList.remove('selected'));
+        el.addEventListener('click', ()=>{
+          document.querySelectorAll('.slot').forEach(s=>s.classList.remove('selected'));
           el.classList.add('selected');
           booking.time = t;
           checkConfirm();
@@ -1166,7 +1575,7 @@
   }
 
   function checkConfirm(){
-    if(booking.date &amp;&amp; booking.time){
+    if(booking.date && booking.time){
       confService.textContent = answers.service || 'detail appointment';
       confDate.textContent = booking.dateLabel;
       confTime.textContent = booking.time;
@@ -1174,14 +1583,14 @@
     }
   }
 
-  confirmBtn.addEventListener('click', ()=&gt;{
+  confirmBtn.addEventListener('click', ()=>{
     answers.appointment = {
       date: booking.date,
       dateLabel: booking.dateLabel,
       time: booking.time
     };
     console.log('[ag roofing guys Booking Confirmed]', answers);
-    document.getElementById('finalWhen').textContent = `${booking.dateLabel} at ${booking.time}`;
+    document.getElementById('finalWhen').textContent = \`\${booking.dateLabel} at \${booking.time}\`;
     show(SUCCESS_STEP);
   });
 
@@ -1197,19 +1606,19 @@
   const lbClose = document.getElementById('lbClose');
   const lbPrev = document.getElementById('lbPrev');
   const lbNext = document.getElementById('lbNext');
-  const sources = items.map(it =&gt; it.querySelector('img').src);
+  const sources = items.map(it => it.querySelector('img').src);
   let idx = 0;
 
   function open(i){ idx = i; lbImg.src = sources[idx]; lb.classList.add('open'); document.body.style.overflow='hidden'; }
   function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
   function step(d){ idx = (idx + d + sources.length) % sources.length; lbImg.src = sources[idx]; }
 
-  items.forEach((it, i) =&gt; it.addEventListener('click', () =&gt; open(i)));
+  items.forEach((it, i) => it.addEventListener('click', () => open(i)));
   lbClose.addEventListener('click', close);
-  lbPrev.addEventListener('click', () =&gt; step(-1));
-  lbNext.addEventListener('click', () =&gt; step(1));
-  lb.addEventListener('click', (e) =&gt; { if(e.target === lb) close(); });
-  document.addEventListener('keydown', (e) =&gt; {
+  lbPrev.addEventListener('click', () => step(-1));
+  lbNext.addEventListener('click', () => step(1));
+  lb.addEventListener('click', (e) => { if(e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
     if(!lb.classList.contains('open')) return;
     if(e.key === 'Escape') close();
     if(e.key === 'ArrowLeft') step(-1);
@@ -1229,16 +1638,16 @@
     slider.style.setProperty('--pos', pct + '%');
   }
 
-  slider.addEventListener('mousedown', e =&gt; { dragging = true; setPos(e.clientX); e.preventDefault(); });
-  window.addEventListener('mousemove', e =&gt; { if(dragging) setPos(e.clientX); });
-  window.addEventListener('mouseup', () =&gt; { dragging = false; });
+  slider.addEventListener('mousedown', e => { dragging = true; setPos(e.clientX); e.preventDefault(); });
+  window.addEventListener('mousemove', e => { if(dragging) setPos(e.clientX); });
+  window.addEventListener('mouseup', () => { dragging = false; });
 
-  slider.addEventListener('touchstart', e =&gt; { dragging = true; setPos(e.touches[0].clientX); }, {passive:true});
-  window.addEventListener('touchmove', e =&gt; { if(dragging) setPos(e.touches[0].clientX); }, {passive:true});
-  window.addEventListener('touchend', () =&gt; { dragging = false; });
+  slider.addEventListener('touchstart', e => { dragging = true; setPos(e.touches[0].clientX); }, {passive:true});
+  window.addEventListener('touchmove', e => { if(dragging) setPos(e.touches[0].clientX); }, {passive:true});
+  window.addEventListener('touchend', () => { dragging = false; });
 
   // click anywhere to jump
-  slider.addEventListener('click', e =&gt; { if(!dragging) setPos(e.clientX); });
+  slider.addEventListener('click', e => { if(!dragging) setPos(e.clientX); });
 })();
 
 // ========== FINANCING CALCULATOR ==========
@@ -1273,8 +1682,8 @@
   }
 
   range.addEventListener('input', recalc);
-  termBtns.forEach(btn =&gt; btn.addEventListener('click', () =&gt; {
-    termBtns.forEach(b =&gt; b.classList.remove('active'));
+  termBtns.forEach(btn => btn.addEventListener('click', () => {
+    termBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     years = parseInt(btn.dataset.years, 10);
     recalc();
@@ -1282,11 +1691,13 @@
 
   recalc();
 })();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-" title="Site preview"></iframe>
-  </main>
-</div>
+<\/script>
+</body>
+</html>
+`
+  const f = document.getElementById('siteFrame');
+  if (f) f.srcdoc = SITE_HTML;
+})();
+</script>
 </body>
 </html>
