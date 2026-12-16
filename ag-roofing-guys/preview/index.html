@@ -450,7 +450,7 @@
 <nav class="nav">
   <div class="nav-inner">
     <div class="logo">
-<img class="logo-img" src="https://files.leadconnectorhq.com/file/6b231db0f9bff889243da93a/ag-roofing-guys-logo-2.png" alt="ag roofing guys" />
+<img class="logo-img" src="https://files.leadconnectorhq.com/file/6b231eb1e58ef61ceeffebdf/ag-roofing-guys-logo-3.png" alt="ag roofing guys" />
     </div>
     <div class="nav-links">
       <a href="#work">Heating</a>
@@ -515,35 +515,119 @@
     <div class="hero-form-col" id="book">
       <div class="survey" id="survey">
         <div class="survey-head">
-          <h3>Get Your Free Quote</h3>
+          <h3 id="headlineH3">Get Your Free Roofing Quote</h3>
           <div class="survey-meta">
-            <div style="color:var(--ink-dim);font-size:13px">No pressure. Fast reply.</div>
+            <div class="step-label">Step <b id="stepNum">1</b> of <b id="stepTotal">4</b></div>
+            <div class="no-pressure">Free<span class="sep">·</span>No pressure</div>
           </div>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
         </div>
-        <div class="survey-body" style="padding:24px 26px 20px">
-          <form onsubmit="event.preventDefault(); this.querySelector('button[type=submit]').textContent='Thanks — we will call shortly.'; this.querySelector('button[type=submit]').disabled=true;">
-            <div style="margin-bottom:14px">
-              <label style="display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600">Full Name</label>
-              <input type="text" required placeholder="First and last" style="width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none" />
+
+        <div class="survey-body">
+
+          <!-- STEP 1 — What do you need? (6 options, dynamic per trade) -->
+          <div class="step active" data-step="1">
+            <div class="q">What do you need help with?</div>
+            <div class="opts">
+              <div class="opt" data-val="Full Replacement">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-7h6v7"/></svg>
+                <div class="opt-label">Full Replacement</div>
+              </div>
+              <div class="opt" data-val="Storm Damage">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4L15 12l-3-3z"/></svg>
+                <div class="opt-label">Storm Damage</div>
+              </div>
+              <div class="opt" data-val="Repairs &amp; Leaks">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <div class="opt-label">Repairs &amp; Leaks</div>
+              </div>
+              <div class="opt" data-val="Gutters">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+                <div class="opt-label">Gutters</div>
+              </div>
+              <div class="opt" data-val="Inspections">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-5"/></svg>
+                <div class="opt-label">Inspections</div>
+              </div>
+              <div class="opt" data-val="Warranties">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <div class="opt-label">Warranties</div>
+              </div>
             </div>
-            <div style="margin-bottom:14px">
-              <label style="display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600">Phone</label>
-              <input type="tel" required placeholder="(555) 123-4567" style="width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none" />
+          </div>
+
+          <!-- STEP 2 — Timing (universal) -->
+          <div class="step" data-step="2">
+            <div class="q">When would you like to get started?</div>
+            <div class="q-sub">Honest answer here helps us hold your spot.</div>
+            <div class="opts two">
+              <div class="opt" data-val="ASAP (within 2 weeks)">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
+                <div class="opt-label">ASAP (within 2 weeks)</div>
+              </div>
+              <div class="opt" data-val="Within 1 month">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <div class="opt-label">Within 1 month</div>
+              </div>
+              <div class="opt" data-val="This season (next 3 months)">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <div class="opt-label">This season (next 3 months)</div>
+              </div>
+              <div class="opt" data-val="Just exploring">
+                <svg class="opt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <div class="opt-label">Just exploring</div>
+              </div>
             </div>
-            <div style="margin-bottom:14px">
-              <label style="display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600">What do you need?</label>
-              <textarea required placeholder="A quick description of the project" style="width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none;min-height:90px;resize:vertical;font-family:inherit"></textarea>
+          </div>
+
+          <!-- STEP 3 — Contact (name/email/phone + consent) -->
+          <div class="step" data-step="3">
+            <div class="q">Where should Andrew reach you?</div>
+            <div class="q-sub">We'll confirm your free roofing service consultation within <b style="color:#fff">24 hours</b>.</div>
+            <div class="field-row">
+              <input type="text" class="field" id="fullName" placeholder="Full name" autocomplete="name" />
             </div>
-            <div style="margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--ink-dim);line-height:1.45">
-              <input type="checkbox" required id="tcs" style="margin-top:3px;flex:0 0 auto" />
-              <label for="tcs">I agree to receive calls and texts from ag roofing guys at the number provided — standard rates apply. Reply STOP to opt out.</label>
+            <div class="field-row">
+              <input type="email" class="field" id="email" placeholder="Email address" autocomplete="email" />
             </div>
-            <button type="submit" class="btn btn-cta btn-xl" style="width:100%;justify-content:center">
-              Send My Request
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </button>
-            <p style="text-align:center;color:var(--ink-mute);font-size:12px;margin-top:12px">Prefer to call? <a href="tel:+19097517104" style="color:var(--cta);text-decoration:underline;font-weight:600">(909) 751-7104</a></p>
-          </form>
+            <div class="field-row">
+              <input type="tel" class="field" id="phone" placeholder="Mobile phone" autocomplete="tel" />
+            </div>
+
+            <div class="consent" id="consent" tabindex="0" role="checkbox" aria-checked="false">
+              <div class="consent-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div class="consent-text">
+                <b>I agree to receive text messages &amp; calls from ag roofing guys</b>
+                By checking this box, I consent to receive SMS messages and calls from ag roofing guys at the number provided — including appointment reminders and consultation details. Message frequency varies. Message &amp; data rates may apply. Reply <b style="display:inline">STOP</b> to opt out at any time. See our <a href="#" style="color:var(--cyan);text-decoration:underline">Privacy Policy</a> and <a href="#" style="color:var(--cyan);text-decoration:underline">Terms</a>.
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4 — Thank you / success -->
+          <div class="step" data-step="4">
+            <div class="final-success">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <h4>You're all set</h4>
+              <p>Andrew will reach out within <b style="color:#fff">24 hours</b> at the number provided. Expect a quick call to lock in a free consultation at your home.</p>
+              <p style="margin-top:14px">Prefer to talk now? <a href="tel:+19097517104" style="color:var(--cyan);text-decoration:underline;font-weight:600">(909) 751-7104</a></p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="survey-foot" id="surveyFoot">
+          <button class="btn-back" id="backBtn" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+            Back
+          </button>
+          <button class="btn-next" id="nextBtn" disabled>
+            Next
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -710,7 +794,7 @@
         <p>At ag roofing guys, we take roofing service seriously. Every job in San Bernardino gets the same clean process — upfront scope, flat-rate pricing, and a crew that respects your home. No surprise upcharges, no mystery days.</p>
 <p>Andrew and the team service Inland Empire with a promise: do the work right the first time, back it in writing, and leave the property cleaner than we found it. Licensed, insured, and fully warrantied — every call, every install.</p>
         <div class="about-img">
-          <img src="https://files.leadconnectorhq.com/file/6b231db16d7ec56cae2e8dfc/ag-roofing-guys-vehicle-2.png" alt="ag roofing guys service vehicle" loading="lazy" />
+          <img src="https://files.leadconnectorhq.com/file/6b231eb218af561da12034c1/ag-roofing-guys-vehicle-3.png" alt="ag roofing guys service vehicle" loading="lazy" />
         </div>
       </div>
 

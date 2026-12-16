@@ -532,7 +532,7 @@
 &lt;nav class=&quot;nav&quot;&gt;
   &lt;div class=&quot;nav-inner&quot;&gt;
     &lt;div class=&quot;logo&quot;&gt;
-&lt;img class=&quot;logo-img&quot; src=&quot;https://files.leadconnectorhq.com/file/6b231db0f9bff889243da93a/ag-roofing-guys-logo-2.png&quot; alt=&quot;ag roofing guys&quot; /&gt;
+&lt;img class=&quot;logo-img&quot; src=&quot;https://files.leadconnectorhq.com/file/6b231eb1e58ef61ceeffebdf/ag-roofing-guys-logo-3.png&quot; alt=&quot;ag roofing guys&quot; /&gt;
     &lt;/div&gt;
     &lt;div class=&quot;nav-links&quot;&gt;
       &lt;a href=&quot;#work&quot;&gt;Heating&lt;/a&gt;
@@ -597,35 +597,119 @@
     &lt;div class=&quot;hero-form-col&quot; id=&quot;book&quot;&gt;
       &lt;div class=&quot;survey&quot; id=&quot;survey&quot;&gt;
         &lt;div class=&quot;survey-head&quot;&gt;
-          &lt;h3&gt;Get Your Free Quote&lt;/h3&gt;
+          &lt;h3 id=&quot;headlineH3&quot;&gt;Get Your Free Roofing Quote&lt;/h3&gt;
           &lt;div class=&quot;survey-meta&quot;&gt;
-            &lt;div style=&quot;color:var(--ink-dim);font-size:13px&quot;&gt;No pressure. Fast reply.&lt;/div&gt;
+            &lt;div class=&quot;step-label&quot;&gt;Step &lt;b id=&quot;stepNum&quot;&gt;1&lt;/b&gt; of &lt;b id=&quot;stepTotal&quot;&gt;4&lt;/b&gt;&lt;/div&gt;
+            &lt;div class=&quot;no-pressure&quot;&gt;Free&lt;span class=&quot;sep&quot;&gt;·&lt;/span&gt;No pressure&lt;/div&gt;
           &lt;/div&gt;
+          &lt;div class=&quot;progress&quot;&gt;&lt;div class=&quot;progress-bar&quot; id=&quot;progressBar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
         &lt;/div&gt;
-        &lt;div class=&quot;survey-body&quot; style=&quot;padding:24px 26px 20px&quot;&gt;
-          &lt;form onsubmit=&quot;event.preventDefault(); this.querySelector('button[type=submit]').textContent='Thanks — we will call shortly.'; this.querySelector('button[type=submit]').disabled=true;&quot;&gt;
-            &lt;div style=&quot;margin-bottom:14px&quot;&gt;
-              &lt;label style=&quot;display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600&quot;&gt;Full Name&lt;/label&gt;
-              &lt;input type=&quot;text&quot; required placeholder=&quot;First and last&quot; style=&quot;width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none&quot; /&gt;
+
+        &lt;div class=&quot;survey-body&quot;&gt;
+
+          &lt;!-- STEP 1 — What do you need? (6 options, dynamic per trade) --&gt;
+          &lt;div class=&quot;step active&quot; data-step=&quot;1&quot;&gt;
+            &lt;div class=&quot;q&quot;&gt;What do you need help with?&lt;/div&gt;
+            &lt;div class=&quot;opts&quot;&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;Full Replacement&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M3 11l9-7 9 7v10H3z&quot;/&gt;&lt;path d=&quot;M9 21v-7h6v7&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;Full Replacement&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;Storm Damage&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4L15 12l-3-3z&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;Storm Damage&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;Repairs &amp;amp; Leaks&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;Repairs &amp;amp; Leaks&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;Gutters&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M13 2L3 14h7l-1 8 10-12h-7z&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;Gutters&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;Inspections&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;path d=&quot;M8 12l3 3 5-5&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;Inspections&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;Warranties&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;4&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M16 2v4M8 2v4M3 10h18&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;Warranties&lt;/div&gt;
+              &lt;/div&gt;
             &lt;/div&gt;
-            &lt;div style=&quot;margin-bottom:14px&quot;&gt;
-              &lt;label style=&quot;display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600&quot;&gt;Phone&lt;/label&gt;
-              &lt;input type=&quot;tel&quot; required placeholder=&quot;(555) 123-4567&quot; style=&quot;width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none&quot; /&gt;
+          &lt;/div&gt;
+
+          &lt;!-- STEP 2 — Timing (universal) --&gt;
+          &lt;div class=&quot;step&quot; data-step=&quot;2&quot;&gt;
+            &lt;div class=&quot;q&quot;&gt;When would you like to get started?&lt;/div&gt;
+            &lt;div class=&quot;q-sub&quot;&gt;Honest answer here helps us hold your spot.&lt;/div&gt;
+            &lt;div class=&quot;opts two&quot;&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;ASAP (within 2 weeks)&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;path d=&quot;M13 2L3 14h7l-1 8 10-12h-7z&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;ASAP (within 2 weeks)&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;Within 1 month&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;4&quot; width=&quot;18&quot; height=&quot;18&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M16 2v4M8 2v4M3 10h18&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;Within 1 month&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;This season (next 3 months)&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;&lt;path d=&quot;M12 6v6l4 2&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;This season (next 3 months)&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;opt&quot; data-val=&quot;Just exploring&quot;&gt;
+                &lt;svg class=&quot;opt-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot;&gt;&lt;circle cx=&quot;11&quot; cy=&quot;11&quot; r=&quot;7&quot;/&gt;&lt;path d=&quot;m21 21-4.3-4.3&quot;/&gt;&lt;/svg&gt;
+                &lt;div class=&quot;opt-label&quot;&gt;Just exploring&lt;/div&gt;
+              &lt;/div&gt;
             &lt;/div&gt;
-            &lt;div style=&quot;margin-bottom:14px&quot;&gt;
-              &lt;label style=&quot;display:block;font-size:12px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:6px;font-weight:600&quot;&gt;What do you need?&lt;/label&gt;
-              &lt;textarea required placeholder=&quot;A quick description of the project&quot; style=&quot;width:100%;padding:13px 16px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font-size:15px;outline:none;min-height:90px;resize:vertical;font-family:inherit&quot;&gt;&lt;/textarea&gt;
+          &lt;/div&gt;
+
+          &lt;!-- STEP 3 — Contact (name/email/phone + consent) --&gt;
+          &lt;div class=&quot;step&quot; data-step=&quot;3&quot;&gt;
+            &lt;div class=&quot;q&quot;&gt;Where should Andrew reach you?&lt;/div&gt;
+            &lt;div class=&quot;q-sub&quot;&gt;We'll confirm your free roofing service consultation within &lt;b style=&quot;color:#fff&quot;&gt;24 hours&lt;/b&gt;.&lt;/div&gt;
+            &lt;div class=&quot;field-row&quot;&gt;
+              &lt;input type=&quot;text&quot; class=&quot;field&quot; id=&quot;fullName&quot; placeholder=&quot;Full name&quot; autocomplete=&quot;name&quot; /&gt;
             &lt;/div&gt;
-            &lt;div style=&quot;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--ink-dim);line-height:1.45&quot;&gt;
-              &lt;input type=&quot;checkbox&quot; required id=&quot;tcs&quot; style=&quot;margin-top:3px;flex:0 0 auto&quot; /&gt;
-              &lt;label for=&quot;tcs&quot;&gt;I agree to receive calls and texts from ag roofing guys at the number provided — standard rates apply. Reply STOP to opt out.&lt;/label&gt;
+            &lt;div class=&quot;field-row&quot;&gt;
+              &lt;input type=&quot;email&quot; class=&quot;field&quot; id=&quot;email&quot; placeholder=&quot;Email address&quot; autocomplete=&quot;email&quot; /&gt;
             &lt;/div&gt;
-            &lt;button type=&quot;submit&quot; class=&quot;btn btn-cta btn-xl&quot; style=&quot;width:100%;justify-content:center&quot;&gt;
-              Send My Request
-              &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M5 12h14M13 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;
-            &lt;/button&gt;
-            &lt;p style=&quot;text-align:center;color:var(--ink-mute);font-size:12px;margin-top:12px&quot;&gt;Prefer to call? &lt;a href=&quot;tel:+19097517104&quot; style=&quot;color:var(--cta);text-decoration:underline;font-weight:600&quot;&gt;(909) 751-7104&lt;/a&gt;&lt;/p&gt;
-          &lt;/form&gt;
+            &lt;div class=&quot;field-row&quot;&gt;
+              &lt;input type=&quot;tel&quot; class=&quot;field&quot; id=&quot;phone&quot; placeholder=&quot;Mobile phone&quot; autocomplete=&quot;tel&quot; /&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;consent&quot; id=&quot;consent&quot; tabindex=&quot;0&quot; role=&quot;checkbox&quot; aria-checked=&quot;false&quot;&gt;
+              &lt;div class=&quot;consent-box&quot;&gt;
+                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;3.2&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;consent-text&quot;&gt;
+                &lt;b&gt;I agree to receive text messages &amp;amp; calls from ag roofing guys&lt;/b&gt;
+                By checking this box, I consent to receive SMS messages and calls from ag roofing guys at the number provided — including appointment reminders and consultation details. Message frequency varies. Message &amp;amp; data rates may apply. Reply &lt;b style=&quot;display:inline&quot;&gt;STOP&lt;/b&gt; to opt out at any time. See our &lt;a href=&quot;#&quot; style=&quot;color:var(--cyan);text-decoration:underline&quot;&gt;Privacy Policy&lt;/a&gt; and &lt;a href=&quot;#&quot; style=&quot;color:var(--cyan);text-decoration:underline&quot;&gt;Terms&lt;/a&gt;.
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;!-- STEP 4 — Thank you / success --&gt;
+          &lt;div class=&quot;step&quot; data-step=&quot;4&quot;&gt;
+            &lt;div class=&quot;final-success&quot;&gt;
+              &lt;div class=&quot;success-icon&quot;&gt;
+                &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.8&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;
+              &lt;/div&gt;
+              &lt;h4&gt;You're all set&lt;/h4&gt;
+              &lt;p&gt;Andrew will reach out within &lt;b style=&quot;color:#fff&quot;&gt;24 hours&lt;/b&gt; at the number provided. Expect a quick call to lock in a free consultation at your home.&lt;/p&gt;
+              &lt;p style=&quot;margin-top:14px&quot;&gt;Prefer to talk now? &lt;a href=&quot;tel:+19097517104&quot; style=&quot;color:var(--cyan);text-decoration:underline;font-weight:600&quot;&gt;(909) 751-7104&lt;/a&gt;&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;survey-foot&quot; id=&quot;surveyFoot&quot;&gt;
+          &lt;button class=&quot;btn-back&quot; id=&quot;backBtn&quot; disabled&gt;
+            &lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M19 12H5M12 5l-7 7 7 7&quot;/&gt;&lt;/svg&gt;
+            Back
+          &lt;/button&gt;
+          &lt;button class=&quot;btn-next&quot; id=&quot;nextBtn&quot; disabled&gt;
+            Next
+            &lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot;&gt;&lt;path d=&quot;M5 12h14M13 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;
+          &lt;/button&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
@@ -792,7 +876,7 @@
         &lt;p&gt;At ag roofing guys, we take roofing service seriously. Every job in San Bernardino gets the same clean process — upfront scope, flat-rate pricing, and a crew that respects your home. No surprise upcharges, no mystery days.&lt;/p&gt;
 &lt;p&gt;Andrew and the team service Inland Empire with a promise: do the work right the first time, back it in writing, and leave the property cleaner than we found it. Licensed, insured, and fully warrantied — every call, every install.&lt;/p&gt;
         &lt;div class=&quot;about-img&quot;&gt;
-          &lt;img src=&quot;https://files.leadconnectorhq.com/file/6b231db16d7ec56cae2e8dfc/ag-roofing-guys-vehicle-2.png&quot; alt=&quot;ag roofing guys service vehicle&quot; loading=&quot;lazy&quot; /&gt;
+          &lt;img src=&quot;https://files.leadconnectorhq.com/file/6b231eb218af561da12034c1/ag-roofing-guys-vehicle-3.png&quot; alt=&quot;ag roofing guys service vehicle&quot; loading=&quot;lazy&quot; /&gt;
         &lt;/div&gt;
       &lt;/div&gt;
 
