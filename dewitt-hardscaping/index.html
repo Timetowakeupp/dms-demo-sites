@@ -1092,7 +1092,7 @@
     }
   }
 
-  confirmBtn.addEventListener('click', ()=>{
+  if(confirmBtn) confirmBtn.addEventListener('click', ()=>{
     answers.appointment = {
       date: booking.date,
       dateLabel: booking.dateLabel,
